@@ -1,0 +1,147 @@
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const login = $("loginLanding"), dashboard = $("clientDashboard"), projectView = $("projectView");
+  const grid = $("dashboardProjectGrid");
+  let currentClient = null, allProjects = [], currentFilter = "all";
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const api = async (path, options = {}) => {
+    const response = await fetch(`/api${path}`, { credentials: "same-origin", cache: "no-store", ...options,
+      headers: { ...(options.body ? {"Content-Type":"application/json"} : {}), ...(options.headers || {}) }
+    });
+    let data = {};
+    const type = response.headers.get("content-type") || "";
+    if (type.includes("application/json")) data = await response.json();
+    if (!response.ok) throw Object.assign(new Error(data.message || "The request could not be completed."), { status: response.status, data });
+    return data;
+  };
+  function showLogin(message = "") {
+    login.hidden = false; dashboard.hidden = true; projectView.hidden = true;
+    $("loginError").textContent = message; $("loginError").hidden = !message;
+    if (message) $("loginHint").hidden = true;
+  }
+  function showDashboard() {
+    login.hidden = true; dashboard.hidden = false; projectView.hidden = true;
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+  function setClientIdentity(client) {
+    const name = String(client?.name || "").trim();
+    $("dashboardClientName").textContent = name || "there";
+    const businessName = String(client?.businessName || "").trim();
+    const businessElement = $("dashboardBusinessName");
+    businessElement.textContent = businessName ? `Business: ${businessName}` : "";
+    businessElement.hidden = !businessName;
+  }
+  function statusKey(project) {
+    const s = String(project.status || "review").toLowerCase();
+    if (["completed", "approved", "delivered"].includes(s)) return "completed";
+    if (["redesigned", "redesign"].includes(s)) return "redesigned";
+    return "review";
+  }
+  function statusLabel(project) {
+    const key = statusKey(project);
+    if (key === "completed") return "Completed";
+    if (key === "redesigned") return "Redesigned";
+    return project.statusLabel || "In review";
+  }
+  function projectIcon(project) {
+    const category = String(project.category || "").toLowerCase();
+    if (category.includes("website") || category.includes("web")) return "bi-window-stack";
+    if (category.includes("logo") || category.includes("brand")) return "bi-vector-pen";
+    if (category.includes("video") || category.includes("motion")) return "bi-play-btn";
+    if (category.includes("print") || category.includes("flyer") || category.includes("graphic")) return "bi-image";
+    return "bi-palette2";
+  }
+  function card(project) {
+    const status = statusKey(project);
+    const image = project.dashboardThumb || project.previewImage;
+    const thumb = image
+      ? `<div class="project-thumb has-image"><img src="${esc(image)}" alt="" loading="lazy"></div>`
+      : `<div class="project-thumb project-thumb-placeholder"><i class="bi ${projectIcon(project)}"></i><span>Preview artwork</span></div>`;
+    const download = project.packageAvailable
+      ? `<span class="project-card-download"><i class="bi bi-download"></i> Package ready</span>`
+      : `<span class="project-card-download is-pending"><i class="bi bi-hourglass-split"></i> Package pending</span>`;
+    return `<button type="button" class="project-card" data-project-id="${esc(project.id)}" data-status="${status}" aria-label="Open ${esc(project.title)}">${thumb}<span class="project-card-body"><span class="project-card-top"><span class="project-card-category">${esc(project.category || "Creative project")}</span><span class="project-status status-${status}">${esc(statusLabel(project))}</span></span><strong class="project-card-title">${esc(project.title)}</strong><span class="project-card-code">${esc(project.code || project.id)}</span><span class="project-card-bottom">${download}<i class="bi bi-arrow-up-right-circle"></i></span></span></button>`;
+  }
+  function renderProjects() {
+    const visible = allProjects.filter(p => currentFilter === "all" || statusKey(p) === currentFilter);
+    $("countAll").textContent = allProjects.length;
+    $("countReview").textContent = allProjects.filter(p => statusKey(p) === "review").length;
+    $("countCompleted").textContent = allProjects.filter(p => statusKey(p) === "completed").length;
+    $("countRedesigned").textContent = allProjects.filter(p => statusKey(p) === "redesigned").length;
+    $("dashboardProjectCount").textContent = `${allProjects.length} ${allProjects.length === 1 ? "project" : "projects"}`;
+    grid.innerHTML = visible.length ? visible.map(card).join("") : `<div class="dashboard-empty"><span class="empty-icon"><i class="bi bi-folder2-open"></i></span><h3>No projects in this category yet</h3><p>When a project is added to this category, it will appear here.</p></div>`;
+    grid.querySelectorAll("[data-project-id]").forEach(button => button.addEventListener("click", () => openProjectById(button.dataset.projectId)));
+  }
+  async function loadDashboard() {
+    const result = await api("/projects");
+    allProjects = Array.isArray(result.projects) ? result.projects : [];
+    renderProjects();
+  }
+  async function openProjectById(id) {
+    try {
+      const result = await api(`/projects/${encodeURIComponent(id)}`);
+      const url = new URL(location.href); url.search = ""; url.searchParams.set("id", result.project.id); history.pushState({}, "", url);
+      window.VV_PORTAL.openProject(result.project);
+    } catch (error) {
+      showDashboard();
+      grid.insertAdjacentHTML("afterbegin", `<div class="dashboard-alert" role="alert">${esc(error.message || "This project could not be opened.")}</div>`);
+    }
+  }
+  async function signIn(event) {
+    event.preventDefault();
+    const username = $("clientIdentifier").value.trim().toLowerCase(), accessCode = $("clientPassword").value;
+    if (!username || !accessCode) { showLogin("Please enter your username and Access Code."); return; }
+    const submit = $("clientLoginForm").querySelector("button[type=submit]");
+    submit.disabled = true; submit.innerHTML = '<span>Signing in…</span><span class="spinner-border spinner-border-sm"></span>';
+    try {
+      const result = await api("/login", { method: "POST", body: JSON.stringify({ username, accessCode }) });
+      currentClient = result.client;
+      setClientIdentity(currentClient);
+      await loadDashboard();
+      showDashboard();
+      const requestedId = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("ref") || new URLSearchParams(location.search).get("project");
+      if (requestedId) await openProjectById(requestedId);
+    } catch (error) {
+      showLogin(error.status === 429 ? "Too many sign-in attempts. Please wait a little and try again." : "We couldn't sign you in with those details. Check your credentials or contact Victorious Visuals for help.");
+    } finally {
+      submit.disabled = false; submit.innerHTML = '<span>Sign in to Dashboard</span><i class="bi bi-arrow-right"></i>';
+    }
+  }
+  async function signOut() {
+    try { await api("/logout", { method: "POST", body: "{}" }); } catch (_) {}
+    currentClient = null; allProjects = [];
+    const clean = new URL(location.href); clean.search = ""; history.replaceState({}, "", clean);
+    $("clientPassword").value = ""; showLogin("You have been signed out.");
+  }
+  $("clientLoginForm").addEventListener("submit", signIn);
+  $("logoutButton").addEventListener("click", signOut);
+  $("togglePassword").addEventListener("click", () => {
+    const input = $("clientPassword"), visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    $("togglePassword").innerHTML = `<i class="bi ${visible ? "bi-eye-slash" : "bi-eye"}"></i>`;
+    $("togglePassword").setAttribute("aria-label", visible ? "Hide access code" : "Show access code");
+  });
+  document.querySelectorAll(".project-filter").forEach(button => button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+    document.querySelectorAll(".project-filter").forEach(b => b.classList.toggle("is-active", b === button));
+    renderProjects();
+  }));
+  window.VV_PORTAL = {
+    api,
+    showDashboard,
+    openProject(project) { login.hidden = true; dashboard.hidden = true; window.VV_ACTIVE_PROJECT = project; document.dispatchEvent(new CustomEvent("vv:open-project", { detail: project })); },
+    refresh: loadDashboard
+  };
+  async function init() {
+    try {
+      const session = await api("/session");
+      if (!session.authenticated) { showLogin(); return; }
+      currentClient = session.client; setClientIdentity(currentClient);
+      await loadDashboard(); showDashboard();
+      const requestedId = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("ref") || new URLSearchParams(location.search).get("project");
+      if (requestedId) await openProjectById(requestedId);
+    } catch (_) { showLogin("The client portal is temporarily unavailable. Please try again shortly."); }
+  }
+  init();
+})();
