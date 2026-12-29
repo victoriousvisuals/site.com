@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#009eaa">
+  <meta name="description" content="Secure Victorious Visuals client dashboard. Sign in to view your projects, feedback and deliveries.">
+  <title>Client Dashboard | Victorious Visuals</title>
+  <link rel="icon" type="image/webp" href="../images/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/victorious-visuals.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/project-preview.css">
+
+<style>
+/* Help dropdown: hover on desktop, tap/click on touch screens. */
+@media (min-width: 992px){.vv-help-dropdown:hover>.dropdown-menu,.vv-help-dropdown:focus-within>.dropdown-menu{display:block;margin-top:0}.vv-help-dropdown>.dropdown-toggle:after{vertical-align:middle}}
+.vv-help-dropdown .dropdown-menu{border:1px solid rgba(0,158,170,.12);border-radius:12px;padding:.45rem;box-shadow:0 14px 34px rgba(20,40,50,.12)}
+.vv-help-dropdown .dropdown-item{border-radius:8px;padding:.6rem .85rem}.vv-help-dropdown .dropdown-item:hover,.vv-help-dropdown .dropdown-item:focus{background:#eaf7f7;color:#007f89}
+</style>
+  <link rel="stylesheet" href="/css/vv-engagement.css?v=20261228-newsletter5">
+</head>
+<body>
+  <header class="vv-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <a class="navbar-brand" href="../index.html"><img src="../images/victorious-visuals_word-logo_(2).svg" alt="Victorious Visuals" class="logo"></a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/Hub/smart-tools">SmartTools</a></li>
+            <li class="nav-item"><a class="nav-link" href="../about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="../portfolio.html">Portfolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="../prices.html">Prices</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/client-dashboard/" aria-current="page">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+            <li class="nav-item dropdown vv-help-dropdown"><a class="nav-link dropdown-toggle" href="#" id="helpDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Help</a><ul class="dropdown-menu" aria-labelledby="helpDropdown"><li><a class="dropdown-item" href="/contact.html">Contact</a></li><li><a class="dropdown-item" href="/faq.html">FAQs</a></li></ul></li>
+          </ul>
+          <div class="navbar-action"><a href="../registration.html" class="register-btn">Join Us</a></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="preview-page">
+    <section class="lookup-landing" id="loginLanding">
+      <div class="container lookup-container">
+        <div class="lookup-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PRIVATE CLIENT DASHBOARD</div>
+          <h1>Your projects. <span>All in one place.</span></h1>
+          <p class="lookup-intro">Welcome to the Victorious Visuals Client Portal. Enter the username and passkey you created during registration to view your projects, review artwork and access completed deliveries.</p>
+          <form class="reference-form client-login-form" id="clientLoginForm" novalidate>
+            <label for="clientIdentifier">Username</label>
+            <div class="login-field"><i class="bi bi-person-badge" aria-hidden="true"></i><input id="clientIdentifier" name="username" type="text" autocomplete="username" placeholder="Enter your username" required></div>
+            <label for="clientPassword">Passkey</label>
+            <div class="login-field"><i class="bi bi-shield-lock" aria-hidden="true"></i><input id="clientPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your passkey" required><button type="button" class="password-toggle" id="togglePassword" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+            <button type="submit" class="lookup-submit login-submit"><span>Sign in to Dashboard</span><i class="bi bi-arrow-right"></i></button>
+            <div class="lookup-feedback"><span id="loginHint"><i class="bi bi-shield-lock"></i> Your username gives access only to projects assigned to your account.</span><span id="loginError" class="reference-error" role="alert" aria-live="polite" hidden></span></div>
+          </form>
+          <div class="lookup-assurance"><span><i class="bi bi-folder-check"></i> Your project collection</span><span><i class="bi bi-chat-dots"></i> Direct feedback</span><span><i class="bi bi-download"></i> Ready-to-download files</span></div>
+        </div>
+        <div class="lookup-art" aria-label="Illustration of a client dashboard with project cards">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <svg class="review-illustration" viewBox="0 0 560 430" role="img" aria-labelledby="reviewArtTitle">
+            <title id="reviewArtTitle">Client dashboard showing a collection of creative projects</title>
+            <defs><linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f8f8"/><stop offset="1" stop-color="#d6f0f0"/></linearGradient></defs>
+            <circle cx="285" cy="205" r="168" fill="#eaf7f7"/><rect x="82" y="70" width="370" height="260" rx="18" fill="#fff" stroke="#b8dfe1" stroke-width="3"/><rect x="98" y="87" width="338" height="225" rx="9" fill="url(#screenGlow)"/>
+            <rect x="117" y="105" width="95" height="9" rx="4" fill="#009eaa" opacity=".8"/><rect x="117" y="125" width="58" height="5" rx="2" fill="#9bbfc2"/>
+            <g fill="#fff" stroke="#b8dfe1" stroke-width="2"><rect x="117" y="148" width="91" height="68" rx="8"/><rect x="220" y="148" width="91" height="68" rx="8"/><rect x="323" y="148" width="91" height="68" rx="8"/><rect x="117" y="230" width="91" height="62" rx="8"/><rect x="220" y="230" width="91" height="62" rx="8"/><rect x="323" y="230" width="91" height="62" rx="8"/></g>
+            <g fill="#009eaa" opacity=".2"><rect x="129" y="160" width="67" height="43" rx="5"/><rect x="232" y="160" width="67" height="43" rx="5"/><rect x="335" y="160" width="67" height="43" rx="5"/><rect x="129" y="241" width="67" height="39" rx="5"/><rect x="232" y="241" width="67" height="39" rx="5"/><rect x="335" y="241" width="67" height="39" rx="5"/></g>
+            <g fill="none" stroke="#009eaa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M151 189v-13l11-8 11 8v13m-16 0v-8h10v8"/><path d="M251 183h28m-28 8h20m-20-16h28"/><circle cx="368" cy="180" r="12"/><path d="M362 180l5 5 9-11"/><path d="M148 260h29m-29 9h21m-21 8h26M249 260h29m-29 9h21m-21 8h26M352 260h29m-29 9h21m-21 8h26"/></g>
+            <path d="M245 331v20m68-20v20m-97 0h126" stroke="#8abdc0" stroke-width="8" stroke-linecap="round"/><circle class="art-pulse" cx="455" cy="126" r="6" fill="#009eaa"/><circle class="art-pulse delay" cx="93" cy="249" r="5" fill="#f2b66d"/>
+          </svg>
+          <div class="art-caption"><span class="caption-icon"><i class="bi bi-grid-1x2"></i></span><span><strong>Every project, together</strong><small>Review, completed and redesigned.</small></span></div>
+        </div>
+      </div>
+      <div class="lookup-bottom-note"><i class="bi bi-shield-check"></i> Secure sign-in · Your dashboard is personal to your client account.</div>
+    </section>
+
+    <section class="client-dashboard container" id="clientDashboard" hidden>
+      <div class="dashboard-welcome">
+        <div><span class="section-kicker">CLIENT DASHBOARD</span><h1>Welcome, <span id="dashboardClientName">Client</span></h1><p class="dashboard-business-name" id="dashboardBusinessName" hidden></p><p>Here is an overview of your projects and their latest progress.</p></div>
+        <button type="button" class="dashboard-logout" id="logoutButton"><i class="bi bi-box-arrow-right"></i> Sign out</button>
+      </div>
+      <div class="dashboard-summary" id="dashboardSummary">
+        <div class="summary-card"><span>All projects</span><strong id="countAll">0</strong><i class="bi bi-grid"></i></div>
+        <div class="summary-card"><span>In review</span><strong id="countReview">0</strong><i class="bi bi-eye"></i></div>
+        <div class="summary-card"><span>Completed</span><strong id="countCompleted">0</strong><i class="bi bi-check2-circle"></i></div>
+        <div class="summary-card"><span>Redesigned</span><strong id="countRedesigned">0</strong><i class="bi bi-arrow-repeat"></i></div>
+      </div>
+      <div class="dashboard-project-head"><div><span class="section-kicker">YOUR PROJECT COLLECTION</span><h2>Projects</h2></div><span class="dashboard-updated" id="dashboardProjectCount">Loading projects…</span></div>
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button type="button" class="project-filter is-active" data-filter="all">All projects</button><button type="button" class="project-filter" data-filter="review">In review</button><button type="button" class="project-filter" data-filter="completed">Completed</button><button type="button" class="project-filter" data-filter="redesigned">Redesigned</button>
+      </div>
+      <div class="dashboard-project-grid" id="dashboardProjectGrid" aria-live="polite"><div class="dashboard-loading"><span class="spinner-border spinner-border-sm"></span> Loading your projects…</div></div>
+      <div class="dashboard-help"><i class="bi bi-info-circle"></i><span>Choose a project card to open its preview and details. Download buttons appear when a delivery package is ready.</span><a href="../contact.html">Need help?</a></div>
+    </section>
+
+    <section class="container preview-content project-view" id="projectView" hidden>
+      <button type="button" class="back-to-lookup" id="backToLookup"><i class="bi bi-arrow-left"></i> Back to Dashboard</button>
+      <div class="project-layout" id="projectContent" aria-live="polite">
+        <section class="preview-card">
+          <div class="preview-card-head">
+            <div><span class="section-kicker">PROJECT DISPLAY</span><h2>Artwork preview</h2></div>
+            <span class="status-pill" id="statusPill">Loading</span>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-loading">Loading project preview…</div>
+          </div>
+          <div class="preview-toolbar">
+            <span id="previewHint"><i class="bi bi-zoom-in"></i> Hover to magnify · Tap to inspect</span>
+            <div class="preview-actions">
+              <button class="tool-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+              <span id="zoomValue">100%</span>
+              <button class="tool-button" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+              <button class="tool-button" id="fullscreenBtn" type="button"><i class="bi bi-arrows-fullscreen"></i> Fullscreen</button>
+            </div>
+          </div>
+          <div class="preview-watermark" aria-hidden="true">VICTORIOUS VISUALS · CLIENT PREVIEW</div>
+        </section>
+
+        <aside class="project-details">
+          <div class="details-topline"><span class="section-kicker">PROJECT INFORMATION</span><span class="private-label"><i class="bi bi-shield-lock"></i> Client preview</span></div>
+          <h2 id="projectTitle">Project title</h2>
+          <p class="project-description" id="projectDescription"></p>
+          <div class="detail-grid">
+            <div class="detail-item"><span>CLIENT</span><strong id="clientName"></strong></div>
+            <div class="detail-item"><span>PROJECT CODE</span><strong class="code-value" id="projectCode"></strong><button type="button" id="copyCode" class="copy-code" aria-label="Copy project code"><i class="bi bi-copy"></i> Copy</button></div>
+            <div class="detail-item"><span>PROJECT TYPE</span><strong id="projectCategory"></strong></div>
+            <div class="detail-item"><span>LAST UPDATED</span><strong id="projectUpdated"></strong></div>
+          </div>
+          <div class="deliverables-wrap"><h3>Included in this project</h3><ul id="deliverables"></ul></div>
+          <div class="review-note" id="reviewNote"></div>
+          <div class="project-cta">
+            <a class="primary-action" id="livePreviewBtn" href="#" target="_blank" rel="noopener noreferrer" hidden><i class="bi bi-box-arrow-up-right"></i> Live Preview</a>
+            <button class="primary-action download-package-btn" id="downloadPackageBtn" type="button"><i class="bi bi-download"></i> Download project package</button>
+            <a class="primary-action" id="feedbackBtn" href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-chat-dots"></i> Send feedback</a>
+            <a class="secondary-action" id="contactBtn" href="../contact.html"><i class="bi bi-headset"></i> Contact our team</a>
+          </div>
+          <p class="privacy-note"><i class="bi bi-lock-fill"></i> This page is intended for the named client. Please do not redistribute the preview link.</p>
+        </aside>
+      </div>
+      <div class="review-process">
+        <div class="process-icon"><i class="bi bi-chat-square-heart"></i></div>
+        <div><h3>How to review your project</h3><p>Inspect the preview, then send us clear feedback referencing your project code. Tell us what you approve and what you would like adjusted. Final files are packaged and delivered after the review and approval process.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <section class="vv-newsletter" aria-labelledby="vv-newsletter-title">
+      <div class="vv-newsletter-copy">
+        <span class="vv-newsletter-kicker">STAY IN THE LOOP</span>
+        <h3 id="vv-newsletter-title">Get creative updates from Victorious Visuals</h3>
+        <p>Subscribe for design insights, business tips and updates from our team.</p>
+      </div>
+      <div class="vv-newsletter-panel">
+        <form class="vv-newsletter-form" action="https://docs.google.com/forms/d/e/1FAIpQLScQ_XoEiUCJhQPb3YyJ6q4idOR6B6Zv4XSY0SoGl7-LkrsFhQ/formResponse" method="post" target="hidden_iframe" onsubmit="submitted=true;">
+          <label for="vv-newsletter-name">Full name</label>
+          <input id="vv-newsletter-name" type="text" name="entry.1927934512" placeholder="My Name" autocomplete="name" required>
+          <label for="vv-newsletter-email">Email address</label>
+          <input id="vv-newsletter-email" type="email" name="entry.1667679559" placeholder="myemail@example.com" autocomplete="email" required>
+          <button type="submit">Subscribe <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </form>
+        <script>var submitted = false;</script>
+        <iframe
+            class="vv-newsletter-submit-frame"
+            name="hidden_iframe"
+            style="display:none;"
+            title="Newsletter submission"
+            onload="if(submitted){window.location='/newsletter-thankyou.html';}">
+        </iframe>
+      </div>
+    </section>
+    <div class="row vv-footer-links-row">
+      <div class="col-lg-3 col-10 me-auto mb-4 vv-footer-brand">
+        <h4 class="text-white mb-3"><span>Victorious</span> Visuals</h4>
+        <p class="copyright-text text-muted mt-lg-5 mb-4 mb-lg-0">© 2026 <strong>Victorious Visuals</strong></p>
+        <p class="copyright-text">All Rights Reserved.</p>
+      </div>
+      <div class="col-lg-5 col-8 vv-footer-sitemap">
+        <h5 class="text-white mb-3">Sitemap</h5>
+        <ul class="footer-menu d-flex flex-wrap">
+          <li class="footer-menu-item"><a class="footer-menu-link" href="/Hub/smart-tools/">SmartTools</a></li>
+          <li class="footer-menu-item"><a class="footer-menu-link" href="/about.html">About Us</a></li>
+          <li class="footer-menu-item"><a class="footer-menu-link" href="/portfolio.html">Portfolio</a></li>
+          <li class="footer-menu-item"><a class="footer-menu-link" href="/privacypolicy.html">Privacy policy</a></li>
+          <li class="footer-menu-item"><a class="footer-menu-link" href="/faq.html">FAQs</a></li>
+          <li class="footer-menu-item"><a class="footer-menu-link" href="/termsandconditions.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-4 vv-footer-social">
+        <h5 class="text-white mb-3">Social</h5>
+        <div class="social-links" aria-label="Social media links">
+          <a href="https://www.facebook.com/designs.visuals" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://x.com/designs_visuals" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.pinterest.com/designs_visuals" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="https://www.youtube.com/@designs_visuals" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <div class="access-confirm-overlay" id="downloadAccessDialog" hidden>
+    <section class="access-confirm-card" role="dialog" aria-modal="true" aria-labelledby="downloadConfirmTitle">
+      <button type="button" class="access-confirm-close" id="closeDownloadConfirm" aria-label="Close confirmation"><i class="bi bi-x-lg"></i></button>
+      <span class="access-confirm-icon"><i class="bi bi-shield-lock"></i></span>
+      <span class="section-kicker">SECURE PROJECT DELIVERY</span>
+      <h2 id="downloadConfirmTitle">Confirm your Passkey</h2>
+      <p>For your security, please re-enter your passkey to download this project's ZIP package.</p>
+      <form id="downloadConfirmForm" novalidate>
+        <label for="downloadAccessCode">Passkey</label>
+        <div class="login-field"><i class="bi bi-lock" aria-hidden="true"></i><input id="downloadAccessCode" type="password" autocomplete="current-password" placeholder="Enter your passkey" required><button type="button" class="password-toggle" id="toggleDownloadCode" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+        <p class="download-confirm-error" id="downloadConfirmError" role="alert" aria-live="polite" hidden></p>
+        <button type="submit" class="lookup-submit" id="confirmDownloadButton"><span>Verify &amp; Download</span><i class="bi bi-download"></i></button>
+      </form>
+      <small><i class="bi bi-shield-check"></i> Your passkey is verified securely and is not saved in your browser.</small>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Expanded project artwork">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close expanded preview"><i class="bi bi-x-lg"></i></button>
+    <button class="lightbox-zoom" id="lightboxZoom" type="button">Zoom in</button>
+    <img id="lightboxImage" src="" alt="Expanded project preview">
+  </div>
+
+  <script src="../plugins/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/project-data.js"></script>
+  <script src="js/client-dashboard.js"></script>
+  <script src="js/project-preview.js"></script>
+
+<!-- Victorious Visuals connection status assistance -->
+<link rel="stylesheet" href="../css/connection-status.css">
+<script src="../js/connection-status.js" defer></script>
+  <script src="/js/vv-engagement.js?v=20261228-newsletter5" defer></script>
+</body>
+</html>
