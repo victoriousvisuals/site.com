@@ -1,0 +1,455 @@
+/* Victorious Visuals visitor engagement */
+.vv-newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.1fr);gap:1.5rem;align-items:center;padding:1.6rem 1.8rem;margin:0 0 2.25rem;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.055)}
+.vv-newsletter-kicker{display:block;color:#65d5d6;font-size:.72rem;font-weight:800;letter-spacing:.16em;margin-bottom:.45rem}
+.vv-newsletter h3{color:#fff;font-size:1.25rem;line-height:1.3;margin:0 0 .45rem}.vv-newsletter p{color:rgba(255,255,255,.72);font-size:.9rem;margin:0}
+.vv-newsletter-form{display:grid;grid-template-columns:1fr 1fr auto;gap:.55rem;align-items:center}
+.vv-newsletter-form input{width:100%;min-width:0;padding:.8rem .85rem;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(255,255,255,.96);color:#182b32;font:inherit;font-size:.88rem}
+.vv-newsletter-form button{border:0;border-radius:9px;padding:.82rem 1rem;background:#00a4ad;color:#fff;font-weight:750;white-space:nowrap;cursor:pointer}.vv-newsletter-form button:hover{background:#008b94}
+.vv-social-overlay{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,20,26,.56);backdrop-filter:blur(4px)}
+.vv-social-card{position:relative;width:min(100%,350px);max-height:min(82vh,650px);overflow:auto;aspect-ratio:4/5;min-height:430px;padding:2rem 1.5rem 1.4rem;border-radius:24px;background:linear-gradient(155deg,#092b35,#07505a 60%,#087f85);box-shadow:0 24px 80px rgba(0,0,0,.3);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vv-social-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.13);font-size:1.8rem;margin-bottom:1rem;color:#7ee5e4}
+.vv-social-card h2{font-size:1.55rem;line-height:1.15;color:#fff;margin:0 0 .65rem}.vv-social-card p{color:rgba(255,255,255,.8);font-size:.92rem;line-height:1.5;margin:0 0 1.2rem}
+.vv-social-list{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.2rem}.vv-social-list a{display:flex;align-items:center;justify-content:center;gap:.55rem;padding:.75rem .45rem;border:1px solid rgba(255,255,255,.2);border-radius:12px;color:#fff;text-decoration:none;font-size:.88rem;font-weight:650;background:rgba(255,255,255,.08)}.vv-social-list a:hover{background:rgba(255,255,255,.18);color:#fff}.vv-social-list i{font-size:1.2rem}
+.vv-social-later{border:0;border-radius:999px;padding:.72rem 2rem;background:#fff;color:#07505a;font-weight:800;cursor:pointer}.vv-social-later:hover{background:#dffafa}.vv-social-card small{margin-top:.85rem;color:rgba(255,255,255,.58);font-size:.72rem}
+@media(max-width:767px){.vv-newsletter{grid-template-columns:1fr;padding:1.25rem;gap:1rem}.vv-newsletter-form{grid-template-columns:1fr}.vv-newsletter-form button{width:100%}}
+@media(max-width:420px){.vv-social-overlay{padding:12px}.vv-social-card{min-height:410px;padding:1.6rem 1.1rem}.vv-social-card h2{font-size:1.4rem}}
+
+.navbar .nav-link.active[aria-current="page"]{color:#00a4ad!important;font-weight:800;position:relative}.navbar .nav-link.active[aria-current="page"]:after{content:"";position:absolute;left:.55rem;right:.55rem;bottom:.15rem;height:2px;border-radius:2px;background:currentColor}
+
+/* Final high-contrast footer and newsletter treatment. */
+footer.site-footer{
+  background:#050708 !important;
+  color:#f7fbfc !important;
+  border-top:1px solid rgba(67,220,220,.16);
+}
+footer.site-footer .vv-newsletter{
+  position:relative;
+  overflow:hidden;
+  grid-template-columns:minmax(0,1fr) minmax(300px,1.15fr);
+  gap:2rem;
+  padding:clamp(1.5rem,3vw,2.35rem);
+  margin:0 0 2.5rem;
+  border:1px solid rgba(89,224,222,.24);
+  border-radius:22px;
+  background:linear-gradient(125deg,#10272c 0%,#0b171c 55%,#101d22 100%);
+  box-shadow:0 18px 48px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.05);
+}
+footer.site-footer .vv-newsletter-copy{min-width:0;}
+footer.site-footer .vv-newsletter-kicker{
+  color:#55e0dc !important;
+  font-size:.73rem;
+  font-weight:850;
+  letter-spacing:.19em;
+  margin-bottom:.7rem;
+}
+footer.site-footer .vv-newsletter h3,
+footer.site-footer .vv-newsletter-copy h3{
+  color:#fff !important;
+  font-size:clamp(1.25rem,2.2vw,1.8rem) !important;
+  line-height:1.25;
+  font-weight:750;
+  margin:0 0 .65rem;
+  max-width:28rem;
+}
+footer.site-footer .vv-newsletter p,
+footer.site-footer .vv-newsletter-copy p{
+  color:#c2d0d3 !important;
+  font-size:.93rem;
+  line-height:1.65;
+  margin:0;
+}
+footer.site-footer .vv-newsletter-form{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:.7rem;
+  align-items:stretch;
+}
+footer.site-footer .vv-newsletter-form input{
+  min-height:50px;
+  width:100%;
+  padding:.85rem 1rem;
+  border:1px solid #39545a;
+  border-radius:11px;
+  outline:none;
+  background:#f8fbfc;
+  color:#15252a;
+  font-size:.9rem;
+  box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+footer.site-footer .vv-newsletter-form input:focus{
+  border-color:#42d4d0;
+  box-shadow:0 0 0 3px rgba(66,212,208,.18);
+}
+footer.site-footer .vv-newsletter-form button{
+  grid-column:1/-1;
+  min-height:49px;
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  padding:.8rem 1.45rem;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(110deg,#08aeb2,#087f91);
+  color:#fff !important;
+  font-weight:800;
+  letter-spacing:.01em;
+  box-shadow:0 8px 20px rgba(0,150,158,.2);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+footer.site-footer .vv-newsletter-form button:hover{
+  background:linear-gradient(110deg,#12c2c0,#0a91a0);
+  color:#fff !important;
+  transform:translateY(-2px);
+  box-shadow:0 11px 24px rgba(0,150,158,.28);
+}
+footer.site-footer h4,footer.site-footer h5,
+footer.site-footer .footer-menu-link,footer.site-footer .copyright-text{
+  color:#eaf1f2;
+}
+@media(max-width:767px){
+  footer.site-footer .vv-newsletter{grid-template-columns:1fr;gap:1.2rem;padding:1.35rem;margin-bottom:2rem;}
+  footer.site-footer .vv-newsletter-form{grid-template-columns:1fr;}
+  footer.site-footer .vv-newsletter-form button{grid-column:auto;width:100%;}
+}
+
+
+
+/* VICTORIOUS VISUALS — definitive visitor engagement styling (2026-12-28) */
+footer.site-footer,
+.site-footer {
+  background-color:#050708 !important;
+  background-image:linear-gradient(180deg,#080d10 0%,#030506 100%) !important;
+  color:#f5fbfc !important;
+  border-top:1px solid rgba(65,220,218,.2) !important;
+}
+footer.site-footer .vv-newsletter,
+.site-footer .vv-newsletter {
+  box-sizing:border-box !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(280px,1.1fr) !important;
+  align-items:center !important;
+  gap:clamp(1.25rem,3vw,2.5rem) !important;
+  width:100% !important;
+  margin:0 0 2.4rem !important;
+  padding:clamp(1.4rem,3vw,2.4rem) !important;
+  border:1px solid rgba(79,224,221,.3) !important;
+  border-radius:22px !important;
+  background:linear-gradient(125deg,#12343a 0%,#102329 52%,#0b171c 100%) !important;
+  box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07) !important;
+  color:#f7ffff !important;
+  text-align:left !important;
+}
+.site-footer .vv-newsletter-copy {min-width:0 !important;}
+.site-footer .vv-newsletter-kicker {
+  display:block !important;color:#65e7e1 !important;
+  font-size:.74rem !important;font-weight:850 !important;
+  letter-spacing:.19em !important;margin:0 0 .65rem !important;
+}
+.site-footer .vv-newsletter h3,
+.site-footer .vv-newsletter-copy h3,
+.site-footer h3#vv-newsletter-title {
+  display:block !important;color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  font-size:clamp(1.3rem,2.2vw,1.85rem) !important;
+  font-weight:800 !important;line-height:1.25 !important;
+  margin:0 0 .65rem !important;max-width:30rem !important;
+  opacity:1 !important;visibility:visible !important;
+}
+.site-footer .vv-newsletter p,
+.site-footer .vv-newsletter-copy p {
+  color:#c8d9dc !important;font-size:.94rem !important;
+  line-height:1.65 !important;margin:0 !important;
+}
+.site-footer .vv-newsletter-form {
+  display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  gap:.75rem !important;align-items:stretch !important;width:100% !important;
+  margin:0 !important;
+}
+.site-footer .vv-newsletter-form input {
+  box-sizing:border-box !important;width:100% !important;min-width:0 !important;
+  min-height:52px !important;padding:.85rem 1rem !important;
+  border:1px solid #45636a !important;border-radius:11px !important;
+  background:#f8fcfd !important;color:#17272c !important;
+  font-size:.92rem !important;box-shadow:none !important;
+}
+.site-footer .vv-newsletter-form input::placeholder {color:#64777c !important;opacity:1 !important;}
+.site-footer .vv-newsletter-form input:focus {
+  outline:0 !important;border-color:#4bded8 !important;
+  box-shadow:0 0 0 3px rgba(75,222,216,.2) !important;
+}
+.site-footer .vv-newsletter-form button {
+  grid-column:1/-1 !important;display:inline-flex !important;
+  align-items:center !important;justify-content:center !important;
+  justify-self:start !important;min-height:50px !important;
+  padding:.85rem 1.55rem !important;border:0 !important;border-radius:11px !important;
+  background:linear-gradient(110deg,#08b9b8,#087f91) !important;
+  color:#fff !important;-webkit-text-fill-color:#fff !important;
+  font-weight:800 !important;cursor:pointer !important;
+  box-shadow:0 8px 20px rgba(0,150,158,.24) !important;
+}
+.site-footer .vv-newsletter-form button:hover {filter:brightness(1.12) !important;transform:translateY(-1px) !important;}
+.site-footer .vv-newsletter-form button i {margin-left:.45rem !important;}
+.vv-social-overlay {
+  position:fixed !important;inset:0 !important;z-index:2147483000 !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  visibility:visible !important;opacity:1 !important;pointer-events:auto !important;
+  padding:18px !important;background:rgba(5,14,18,.72) !important;
+  backdrop-filter:blur(5px) !important;
+}
+.vv-social-card {
+  box-sizing:border-box !important;display:flex !important;flex-direction:column !important;
+  align-items:center !important;justify-content:center !important;
+  width:min(100%,360px) !important;min-height:440px !important;
+  max-height:calc(100vh - 36px) !important;overflow-y:auto !important;
+  padding:2rem 1.5rem 1.4rem !important;border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:25px !important;
+  background:linear-gradient(150deg,#092b35 0%,#07505a 62%,#087f85 100%) !important;
+  color:#fff !important;text-align:center !important;
+  box-shadow:0 24px 80px rgba(0,0,0,.48) !important;
+}
+.vv-social-card h2 {color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:1.6rem !important;line-height:1.2 !important;margin:0 0 .7rem !important;}
+.vv-social-card p {color:rgba(255,255,255,.86) !important;line-height:1.55 !important;margin:0 0 1.2rem !important;}
+.vv-social-list {display:grid !important;grid-template-columns:1fr 1fr !important;gap:.65rem !important;width:100% !important;margin:0 0 1.2rem !important;}
+.vv-social-list a {display:flex !important;align-items:center !important;justify-content:center !important;gap:.5rem !important;padding:.8rem .45rem !important;border:1px solid rgba(255,255,255,.25) !important;border-radius:12px !important;background:rgba(255,255,255,.1) !important;color:#fff !important;text-decoration:none !important;font-weight:700 !important;}
+.vv-social-list a:hover {background:rgba(255,255,255,.2) !important;color:#fff !important;}
+.vv-social-later {display:inline-flex !important;align-items:center !important;justify-content:center !important;min-width:130px !important;padding:.78rem 2rem !important;border:0 !important;border-radius:999px !important;background:#fff !important;color:#07505a !important;font-weight:850 !important;cursor:pointer !important;}
+.vv-social-card small {display:block !important;margin-top:.85rem !important;color:rgba(255,255,255,.7) !important;}
+@media(max-width:767px) {
+  .site-footer .vv-newsletter {grid-template-columns:1fr !important;gap:1.15rem !important;padding:1.35rem !important;}
+  .site-footer .vv-newsletter-form {grid-template-columns:1fr !important;}
+  .site-footer .vv-newsletter-form button {grid-column:auto !important;width:100% !important;}
+}
+@media(max-width:420px) {
+  .vv-social-overlay {padding:12px !important;}
+  .vv-social-card {min-height:410px !important;padding:1.5rem 1rem !important;}
+  .vv-social-card h2 {font-size:1.4rem !important;}
+}
+
+
+/* Newsletter refinement: heading/copy sit directly on the footer; only the form is boxed. */
+.site-footer .vv-newsletter {
+  display:block !important;
+  width:100% !important;
+  margin:0 0 2.4rem !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#f7ffff !important;
+}
+.site-footer .vv-newsletter-copy {
+  width:100% !important;
+  max-width:760px !important;
+  margin:0 0 1.25rem !important;
+}
+.site-footer .vv-newsletter-kicker {margin-bottom:.55rem !important;}
+.site-footer .vv-newsletter-copy h3,
+.site-footer .vv-newsletter h3#vv-newsletter-title {
+  max-width:760px !important;
+  margin:0 0 .55rem !important;
+}
+.site-footer .vv-newsletter-copy p {max-width:680px !important;}
+.site-footer .vv-newsletter-panel {
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:900px !important;
+  padding:1.2rem !important;
+  border:1px solid rgba(79,224,221,.3) !important;
+  border-radius:18px !important;
+  background:linear-gradient(125deg,#12343a 0%,#102329 52%,#0b171c 100%) !important;
+  box-shadow:0 14px 38px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.site-footer .vv-newsletter-form {margin:0 !important;}
+.site-footer .vv-newsletter-submit-frame {
+  position:absolute !important;width:1px !important;height:1px !important;
+  border:0 !important;opacity:0 !important;pointer-events:none !important;
+}
+.site-footer .vv-newsletter-form button:disabled {opacity:.75 !important;cursor:wait !important;}
+@media(max-width:767px) {
+  .site-footer .vv-newsletter-copy {margin-bottom:1rem !important;}
+  .site-footer .vv-newsletter-panel {padding:1rem !important;}
+}
+
+
+/* Round 2 refinements: readable mobile newsletter copy and mission image reveal. */
+.site-footer .vv-newsletter-copy {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  flex:none !important;
+  text-align:left !important;
+}
+.site-footer .vv-newsletter-copy .vv-newsletter-kicker,
+.site-footer .vv-newsletter-copy h3,
+.site-footer .vv-newsletter-copy p {
+  display:block !important;
+  width:100% !important;
+  white-space:normal !important;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+  hyphens:none !important;
+}
+.site-footer .vv-newsletter-copy h3 {
+  max-width:760px !important;
+  font-size:clamp(1.35rem,3.5vw,2rem) !important;
+  line-height:1.28 !important;
+  letter-spacing:-.025em !important;
+  text-wrap:balance;
+}
+.site-footer .vv-newsletter-panel {
+  display:block !important;
+  clear:both !important;
+}
+.vv-mission-image.reveal-image {
+  opacity:0;
+  transform:translateY(45px);
+  transition:opacity .8s ease, transform .8s ease;
+  will-change:opacity,transform;
+}
+.vv-mission-image.reveal-image.is-visible {
+  opacity:1;
+  transform:translateY(0);
+}
+@media(max-width:767px) {
+  .site-footer .vv-newsletter-copy {margin:0 0 1.2rem !important;}
+  .site-footer .vv-newsletter-copy h3 {
+    font-size:clamp(1.3rem,6vw,1.65rem) !important;
+    line-height:1.3 !important;
+    max-width:100% !important;
+  }
+  .site-footer .vv-newsletter-copy p {max-width:100% !important;line-height:1.6 !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .vv-mission-image.reveal-image {opacity:1;transform:none;transition:none;}
+}
+
+/* Newsletter mobile composition: copy sits above a form-only panel. */
+@media(max-width:767px){
+  footer.site-footer .vv-newsletter,
+  .site-footer .vv-newsletter{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:1rem!important;padding:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;text-align:left!important;
+  }
+  .site-footer .vv-newsletter-copy{width:100%!important;padding:0 .1rem!important;}
+  .site-footer .vv-newsletter-copy h3{max-width:none!important;overflow-wrap:normal!important;word-break:normal!important;}
+  .site-footer .vv-newsletter-copy p{max-width:none!important;overflow-wrap:normal!important;}
+  .site-footer .vv-newsletter-panel{
+    width:100%!important;min-width:0!important;padding:1rem!important;
+    border:1px solid rgba(79,224,221,.3)!important;border-radius:16px!important;
+    background:linear-gradient(125deg,#12343a 0%,#102329 52%,#0b171c 100%)!important;
+    box-shadow:0 12px 30px rgba(0,0,0,.2)!important;
+  }
+  .site-footer .vv-newsletter-form{width:100%!important;grid-template-columns:minmax(0,1fr)!important;}
+  .site-footer .vv-newsletter-form input,.site-footer .vv-newsletter-form button{width:100%!important;min-width:0!important;}
+  .site-footer .vv-newsletter-form button{grid-column:auto!important;}
+}
+
+/* Shared newsletter component: the SmartTools footer is the visual reference
+   used consistently across every page that includes the site footer. */
+.site-footer .vv-newsletter {
+  align-items:center!important;
+}
+.site-footer .vv-newsletter-panel {
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:1rem!important;
+  border:1px solid rgba(79,224,221,.3)!important;
+  border-radius:16px!important;
+  background:linear-gradient(125deg,#12343a 0%,#102329 52%,#0b171c 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2)!important;
+}
+.site-footer .vv-newsletter-form {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:.65rem!important;
+  width:100%!important;
+  margin:0!important;
+}
+.site-footer .vv-newsletter-form input {
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  padding:.8rem .9rem!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#182b32!important;
+  font:inherit!important;
+  font-size:.9rem!important;
+}
+.site-footer .vv-newsletter-form input::placeholder {color:#64777c!important;opacity:1!important;}
+.site-footer .vv-newsletter-form input:focus {outline:3px solid rgba(0,166,173,.24)!important;outline-offset:1px!important;border-color:#00a6ad!important;}
+.site-footer .vv-newsletter-form button {
+  min-height:48px!important;
+  padding:.8rem 1.05rem!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:#00a4ad!important;
+  color:#fff!important;
+  font:inherit!important;
+  font-weight:750!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+}
+.site-footer .vv-newsletter-form button:hover {background:#008b94!important;}
+.site-footer .vv-newsletter-form button:disabled {opacity:.75!important;cursor:wait!important;}
+@media(max-width:767px){
+  .site-footer .vv-newsletter {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1rem!important;}
+  .site-footer .vv-newsletter-copy {width:100%!important;margin:0!important;}
+  .site-footer .vv-newsletter-panel {width:100%!important;padding:1rem!important;}
+  .site-footer .vv-newsletter-form {grid-template-columns:minmax(0,1fr)!important;}
+  .site-footer .vv-newsletter-form input,.site-footer .vv-newsletter-form button {width:100%!important;}
+}
+
+/* Canonical Victorious Visuals footer: shared across all main-site pages. */
+.site-footer .vv-newsletter{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(360px,1.05fr)!important;
+  align-items:center!important;gap:clamp(1.5rem,4vw,3rem)!important;
+  width:100%!important;margin:0 0 2.4rem!important;padding:1.6rem 1.8rem!important;
+  border:1px solid rgba(79,224,221,.3)!important;border-radius:20px!important;
+  background:linear-gradient(125deg,#12343a 0%,#102329 52%,#0b171c 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2)!important;text-align:left!important;
+}
+.site-footer .vv-newsletter-copy{display:block!important;width:100%!important;max-width:560px!important;min-width:0!important;margin:0!important;}
+.site-footer .vv-newsletter-kicker{display:block!important;color:#65d5d6!important;font-size:.72rem!important;font-weight:800!important;letter-spacing:.16em!important;margin:0 0 .55rem!important;}
+.site-footer .vv-newsletter-copy h3{display:block!important;max-width:540px!important;margin:0 0 .55rem!important;color:#fff!important;font-size:clamp(1.35rem,2.3vw,1.8rem)!important;line-height:1.28!important;letter-spacing:-.025em!important;white-space:normal!important;overflow-wrap:normal!important;}
+.site-footer .vv-newsletter-copy p{max-width:520px!important;margin:0!important;color:rgba(255,255,255,.76)!important;line-height:1.6!important;}
+.site-footer .vv-newsletter-panel{box-sizing:border-box!important;width:100%!important;min-width:0!important;padding:1.2rem!important;border:1px solid rgba(79,224,221,.3)!important;border-radius:18px!important;background:rgba(5,18,22,.38)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;}
+.site-footer .vv-newsletter-form{display:grid!important;grid-template-columns:minmax(105px,.8fr) minmax(0,1.2fr)!important;align-items:center!important;gap:.75rem .85rem!important;width:100%!important;margin:0!important;}
+.site-footer .vv-newsletter-form label{display:block!important;margin:0!important;color:#eaf4f5!important;font-size:.9rem!important;font-weight:600!important;}
+.site-footer .vv-newsletter-form input{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:50px!important;padding:.8rem .9rem!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:10px!important;background:#f8fcfd!important;color:#182b32!important;font:inherit!important;font-size:.9rem!important;}
+.site-footer .vv-newsletter-form input::placeholder{color:#64777c!important;opacity:1!important;}
+.site-footer .vv-newsletter-form input:focus{outline:3px solid rgba(0,166,173,.24)!important;outline-offset:1px!important;border-color:#00a6ad!important;}
+.site-footer .vv-newsletter-form button{grid-column:1/-1!important;justify-self:start!important;min-height:50px!important;padding:.8rem 1.45rem!important;border:0!important;border-radius:10px!important;background:#00a4ad!important;color:#fff!important;font:inherit!important;font-weight:800!important;white-space:nowrap!important;cursor:pointer!important;}
+.site-footer .vv-newsletter-form button:hover{background:#008b94!important;}
+.site-footer .vv-newsletter-form button:disabled{opacity:.75!important;cursor:wait!important;}
+.site-footer .vv-newsletter-submit-frame{position:absolute!important;width:1px!important;height:1px!important;border:0!important;opacity:0!important;pointer-events:none!important;}
+.site-footer .vv-footer-links-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)!important;gap:2rem!important;margin:0!important;}
+.site-footer .vv-footer-links-row>[class*="col-"]{width:auto!important;max-width:none!important;padding:0!important;margin:0!important;}
+.site-footer .vv-footer-brand h4{max-width:190px!important;font-size:clamp(1.6rem,2.6vw,2.1rem)!important;line-height:1.35!important;}
+.site-footer .vv-footer-sitemap .footer-menu{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:.8rem!important;margin:0!important;padding:0!important;}
+.site-footer .vv-footer-sitemap .footer-menu-item{margin:0!important;}
+.site-footer .vv-footer-social .social-links{display:flex!important;align-items:center!important;gap:1rem!important;}
+.site-footer .vv-footer-social .social-links a{color:rgba(235,247,248,.88)!important;font-size:1.1rem!important;text-decoration:none!important;transition:color .2s ease,transform .2s ease!important;}
+.site-footer .vv-footer-social .social-links a:hover{color:#65d5d6!important;transform:translateY(-2px)!important;}
+@media(max-width:767px){
+ .site-footer .vv-newsletter{grid-template-columns:minmax(0,1fr)!important;gap:1.15rem!important;padding:1.25rem!important;margin-bottom:2rem!important;}
+ .site-footer .vv-newsletter-copy,.site-footer .vv-newsletter-copy h3,.site-footer .vv-newsletter-copy p{width:100%!important;max-width:none!important;}
+ .site-footer .vv-newsletter-copy h3{font-size:clamp(1.35rem,6vw,1.7rem)!important;}
+ .site-footer .vv-newsletter-panel{padding:1rem!important;}
+ .site-footer .vv-newsletter-form{grid-template-columns:minmax(0,1fr)!important;gap:.45rem!important;}
+ .site-footer .vv-newsletter-form label{margin-top:.25rem!important;}
+ .site-footer .vv-newsletter-form input,.site-footer .vv-newsletter-form button{width:100%!important;}
+ .site-footer .vv-newsletter-form button{grid-column:auto!important;margin-top:.45rem!important;}
+ .site-footer .vv-footer-links-row{grid-template-columns:minmax(0,1fr)!important;gap:1.7rem!important;}
+ .site-footer .vv-footer-brand h4{max-width:none!important;}
+ .site-footer .vv-footer-brand .copyright-text{margin-top:.35rem!important;margin-bottom:.25rem!important;}
+}
+@media(prefers-reduced-motion:reduce){.site-footer .vv-footer-social .social-links a{transition:none!important;}}

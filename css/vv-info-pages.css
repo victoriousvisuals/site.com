@@ -1,0 +1,29 @@
+/* Victorious Visuals — Dashboard-inspired information pages */
+.vv-info-page{background:linear-gradient(180deg,#f4fafa 0,#fff 470px);padding:0 0 54px;color:#172d33}
+.vv-info-page .who-we-are,.vv-info-page .team-section,.vv-info-page .why-choose-us,.vv-info-page .testimonials,.vv-info-page .support-section,.vv-info-page .faq{position:relative}
+.vv-info-page .who-we-are{padding:62px 0 42px;text-align:center}
+.vv-info-page .who-we-are .container{max-width:850px;padding:clamp(25px,4vw,48px);background:#fff;border:1px solid #e1ebed;border-radius:20px;box-shadow:0 14px 42px rgba(23,57,62,.06)}
+.vv-info-page .who-we-are h2,.vv-info-page .faq h2{font-weight:800;letter-spacing:-1.2px;color:#172d33;margin:0 0 18px}
+.vv-info-page .who-we-are h2 span,.vv-info-page .faq h2 span{color:#009eaa}
+.vv-info-page .who-we-are p{max-width:700px;margin:auto;color:#687b80;font-size:15px;line-height:1.9}
+.vv-info-page .team-section{padding:42px 0;background:transparent}
+.vv-info-page .team-container{max-width:1160px;margin:auto;padding:0 18px}
+.vv-info-page .team-title{font-weight:800;letter-spacing:-1.2px;color:#172d33}
+.vv-info-page .team-card{border:1px solid #e1ebed!important;border-radius:16px!important;background:#fff!important;box-shadow:0 12px 35px rgba(23,57,62,.06);overflow:hidden}
+.vv-info-page .team-info,.vv-info-page .team-description{color:#687b80}
+.vv-info-page .team-position{color:#009eaa!important;font-weight:800}
+.vv-info-page .faq{padding:58px 0 65px!important}
+.vv-info-page .faq>.container{max-width:980px;padding:clamp(20px,4vw,42px);border:1px solid #e1ebed;border-radius:20px;background:#fff;box-shadow:0 14px 42px rgba(23,57,62,.06)}
+.vv-info-page .faq .row>div{width:100%;max-width:100%;flex:0 0 100%}
+.vv-info-page .faq h2{font-size:clamp(23px,3vw,30px);margin:0 0 20px}
+.vv-info-page .faq .accordion{display:grid;gap:11px;margin:0 0 32px}
+.vv-info-page .faq .accordion-item{border:1px solid #e2ebed!important;border-radius:12px!important;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(23,57,62,.035)}
+.vv-info-page .faq .accordion-button{padding:17px 19px;background:#fff;color:#243b40;font-size:14px;font-weight:750;box-shadow:none;line-height:1.5}
+.vv-info-page .faq .accordion-button:not(.collapsed){background:#f0f9f9;color:#007f89}
+.vv-info-page .faq .accordion-button:focus{border-color:#009eaa;box-shadow:0 0 0 3px rgba(0,158,170,.1)}
+.vv-info-page .faq .accordion-body{padding:17px 20px 20px;color:#687b80;font-size:13px;line-height:1.8}
+.vv-info-page .faq .accordion-body p{line-height:1.8;margin-bottom:9px}
+.vv-info-page .faq a{color:#008d98;font-weight:700}
+.vv-info-page .footer-note{color:#819196;text-align:center;padding:15px 10px;font-size:11px}
+@media(max-width:700px){.vv-info-page .who-we-are{padding:32px 0 22px}.vv-info-page .who-we-are .container{padding:24px 19px;border-radius:15px}.vv-info-page .who-we-are p{font-size:13px}.vv-info-page .team-section{padding:25px 0}.vv-info-page .faq{padding:32px 0 42px!important}.vv-info-page .faq>.container{padding:22px 15px;border-radius:15px}.vv-info-page .faq .accordion-button{padding:15px 14px;font-size:13px}.vv-info-page .faq .accordion-body{padding:14px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.vv-info-page *{scroll-behavior:auto!important;transition:none!important}}
