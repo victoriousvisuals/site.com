@@ -44,6 +44,7 @@
     $("feedbackBtn").href = `https://wa.me/${window.VV_PORTAL_CONFIG.feedbackPhone}?text=${encodeURIComponent(feedbackText)}`;
     const isReview = String(project.status || "").toLowerCase() === "review";
     const download = $("downloadPackageBtn"); download.hidden = isReview; download.disabled = false; download.innerHTML = '<i class="bi bi-download"></i> Download project package';
+    $("feedbackBtn").hidden = isReview;
     const commentsSection = $("projectCommentsSection");
     commentsSection.hidden = !isReview;
     if (isReview) window.VV_PORTAL.loadProjectComments(project.id);
