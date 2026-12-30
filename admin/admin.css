@@ -149,3 +149,8 @@
 .admin-compose .primary:disabled,.admin-compose textarea:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:900px){.communication-layout{grid-template-columns:1fr}.communication-thread-items{max-height:280px}.communication-chat{min-height:430px}}
 @media(max-width:650px){.communication-layout{gap:12px}.communication-thread-list .panel-head,.communication-chat .panel-head{align-items:flex-start;flex-direction:column}.admin-conversation{padding:12px;max-height:460px}.admin-message{max-width:95%}.admin-compose{padding:13px}.admin-compose .primary{width:100%}}
+
+/* Unread communication counts in the admin sidebar */
+.nav-link{position:relative}
+.nav-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:auto;padding:0 5px;border-radius:20px;background:#fce7e8;color:#b42335;font-size:9px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.nav-unread-badge[hidden]{display:none!important}
