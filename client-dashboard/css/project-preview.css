@@ -274,3 +274,37 @@ body.download-dialog-open{overflow:hidden}
 .dashboard-welcome .dashboard-business-name[hidden] {
   display: none !important;
 }
+
+/* Client dashboard navbar: centered active indicator and dependable mobile menu */
+.vv-header .navbar-nav .nav-link{
+  position:relative;
+  text-align:center;
+}
+.vv-header .navbar-expand-lg .navbar-nav .nav-link::after{
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  width:0;
+}
+.vv-header .navbar-expand-lg .navbar-nav .nav-link.active::after,
+.vv-header .navbar-expand-lg .navbar-nav .nav-link:hover::after{
+  width:70%;
+}
+@media(max-width:991.98px){
+  .vv-header .navbar-toggler{order:2!important;flex:0 0 40px;margin-left:auto}
+  .vv-header .navbar-collapse{order:3!important;flex:0 0 100%;width:100%;display:none!important}
+  .vv-header .navbar-collapse.vv-mobile-nav-open{display:block!important}
+  .vv-header .navbar-nav .nav-link{
+    text-align:center;
+    padding:11px 15px!important;
+  }
+  .vv-header .navbar-expand-lg .navbar-nav .nav-link::after{
+    bottom:3px;
+    height:2px;
+    background:var(--vv-teal);
+  }
+  .vv-header .navbar-expand-lg .navbar-nav .nav-link.active::after,
+  .vv-header .navbar-expand-lg .navbar-nav .nav-link:hover::after{width:56%}
+  .vv-header .navbar-expand-lg .navbar-nav .nav-link.active::before{display:none}
+  .vv-header .navbar-collapse .navbar-action{text-align:center}
+}
