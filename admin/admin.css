@@ -80,3 +80,21 @@
 #view-repo button:disabled{opacity:.45;cursor:not-allowed}
 @media(min-width:1150px){#view-repo .repo-layout{grid-template-columns:minmax(260px,.9fr) minmax(0,1.3fr);align-items:start}#view-repo .repo-file-list{max-height:480px}#view-repo .repo-editor{min-width:0}}
 @media(max-width:650px){#view-repo .section-intro{gap:12px}#view-repo .repo-branch-pill{max-width:100%}#view-repo .repo-toolbar{padding:14px}#view-repo .repo-actions .small-btn{flex:1 1 calc(50% - 8px)}#view-repo .repo-browser,#view-repo .repo-editor,#view-repo .repo-review{padding:15px}#view-repo .repo-code{min-height:260px}#view-repo .repo-editor-actions{align-items:stretch;flex-direction:column}#view-repo .repo-editor-actions .primary{width:100%}#view-repo .repo-publish-row{grid-template-columns:1fr}#view-repo .repo-publish-row label{grid-column:auto}#view-repo .repo-publish-row .primary{width:100%}}
+
+/* Mobile navigation toggle and consistent active-tab alignment */
+.mobile-menu-toggle{display:none}
+.nav-link{justify-content:flex-start;align-items:center;min-height:44px;line-height:1.25}
+.nav-link>span{display:block;flex:1;text-align:left}
+.nav-link.active{position:relative;box-shadow:inset 3px 0 #9b8cff}
+@media(max-width:650px){
+ .sidebar{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .sidebar>.brand{min-height:42px}
+ .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;align-self:flex-end;margin-top:-39px;min-height:36px;padding:7px 13px;border:1px solid #45435f;border-radius:9px;background:#292741;color:#fff;font-size:12px;font-weight:700}
+ .mobile-menu-icon{font-size:17px;line-height:1}
+ .sidebar nav#adminNavigation{display:none;flex-direction:column;overflow:visible;margin:16px 0 0;padding:8px;border:1px solid #37354f;border-radius:12px;background:#22213a;gap:5px}
+ .sidebar.mobile-open nav#adminNavigation{display:flex}
+ .sidebar nav#adminNavigation .nav-link{width:100%;justify-content:center;gap:12px;min-height:45px;padding:11px 14px;text-align:center;font-size:13px}
+ .sidebar nav#adminNavigation .nav-link>span{flex:0 1 auto;text-align:center}
+ .sidebar nav#adminNavigation .nav-link.active{box-shadow:inset 0 -3px #9b8cff;background:#302e50}
+ .sidebar nav#adminNavigation .nav-link:hover{background:#302e50}
+}
