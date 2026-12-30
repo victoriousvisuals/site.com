@@ -297,3 +297,15 @@ body.download-dialog-open{overflow:hidden}
 .project-comments-panel .conversation-message{max-width:95%}
 .project-cta .secondary-action{width:100%;cursor:pointer;font-family:inherit}
 @media(max-width:700px){.conversation-panel{padding:15px;margin-top:20px}.conversation-panel-head{flex-direction:column}.conversation-secure{white-space:normal}.conversation-message{max-width:94%}.conversation-compose-footer{align-items:flex-start;flex-direction:column}.conversation-compose-footer .primary-action{width:100%}}
+
+
+/* Client dashboard Projects / Conversations tabs */
+.dashboard-tabs{display:flex;align-items:center;gap:7px;margin:0 0 24px;padding:5px;width:max-content;max-width:100%;border:1px solid #e2eded;border-radius:11px;background:#f5f9f9}
+.dashboard-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 19px;border:1px solid transparent;border-radius:8px;background:transparent;color:#718489;font:700 12px Inter,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.dashboard-tab:hover{color:#007f88;background:rgba(0,158,170,.06)}
+.dashboard-tab.is-active{border-color:#dcebec;background:#fff;color:#007f88;box-shadow:0 3px 10px rgba(23,57,62,.07)}
+.dashboard-tab i{font-size:15px}
+.dashboard-tab-panel[hidden]{display:none!important}
+.dashboard-tab-panel{min-width:0}
+.dashboard-tab-panel>.conversation-panel{margin-top:0}
+@media(max-width:575px){.dashboard-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:19px}.dashboard-tab{padding:10px 9px;font-size:11px}}
