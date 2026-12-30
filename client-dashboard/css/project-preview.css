@@ -309,3 +309,8 @@ body.download-dialog-open{overflow:hidden}
 .dashboard-tab-panel{min-width:0}
 .dashboard-tab-panel>.conversation-panel{margin-top:0}
 @media(max-width:575px){.dashboard-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:19px}.dashboard-tab{padding:10px 9px;font-size:11px}}
+
+/* Dashboard tab count badges */
+.dashboard-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 6px;border-radius:20px;background:#e6f5f5;color:#007f88;font-size:10px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dashboard-tab-count[hidden]{display:none!important}
+.dashboard-tab.is-active .dashboard-tab-count{background:#d8f0f0;color:#006d75}
