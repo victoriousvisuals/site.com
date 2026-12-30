@@ -114,6 +114,22 @@
     const clean = new URL(location.href); clean.search = ""; history.replaceState({}, "", clean);
     $("clientPassword").value = ""; showLogin("You have been signed out.");
   }
+  const navToggle = $("clientNavToggle");
+  const navCollapse = $("navbarNav");
+  if (navToggle && navCollapse) {
+    const closeNav = () => {
+      navCollapse.classList.remove("vv-mobile-nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open navigation menu");
+    };
+    navToggle.addEventListener("click", () => {
+      const isOpen = navCollapse.classList.toggle("vv-mobile-nav-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+    navCollapse.querySelectorAll(".navbar-nav a").forEach(link => link.addEventListener("click", closeNav));
+    window.addEventListener("resize", () => { if (window.innerWidth >= 992) closeNav(); });
+  }
   $("clientLoginForm").addEventListener("submit", signIn);
   $("logoutButton").addEventListener("click", signOut);
   $("togglePassword").addEventListener("click", () => {
