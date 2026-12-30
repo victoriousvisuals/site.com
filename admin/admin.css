@@ -39,3 +39,44 @@
 .repo-review .repo-publish-row .primary{min-height:42px}
 .repo-editor-actions .primary{white-space:nowrap}
 @media(max-width:650px){.repo-actions button{flex:1 1 calc(50% - 8px)}.repo-review .repo-publish-row{grid-template-columns:1fr}.repo-review .repo-publish-row label{grid-column:auto}.repo-review .repo-publish-row .primary{width:100%}.repo-change-item{align-items:flex-start}}
+
+
+/* Repo Management UI refresh — cache-safe, spacious card layout */
+#view-repo .section-intro{align-items:flex-start;margin-bottom:22px}
+#view-repo .section-intro>div:first-child{max-width:620px}
+#view-repo .repo-branch-pill{display:inline-flex;align-items:center;gap:8px;max-width:250px;line-height:1.45;white-space:normal}
+#view-repo .repo-branch-pill:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#2aa879}
+#view-repo .repo-toolbar{display:grid;grid-template-columns:1fr;gap:13px;padding:17px 18px;margin-bottom:16px;box-shadow:0 5px 18px #24204408}
+#view-repo .repo-path{font-size:12px;padding-bottom:11px;border-bottom:1px solid #f0eff5}
+#view-repo .repo-path strong{background:#f7f6fc;border:1px solid #eeecf5;border-radius:7px;padding:6px 10px}
+#view-repo .repo-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#view-repo .repo-actions .small-btn{min-height:36px;padding:9px 13px;font-size:11px;border-radius:8px}
+#view-repo .repo-actions .danger-btn{background:#fff8f8}
+#view-repo .repo-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+#view-repo .repo-browser,#view-repo .repo-editor,#view-repo .repo-review{padding:20px 22px;border-radius:15px;box-shadow:0 5px 20px #24204408}
+#view-repo .repo-panel-head{margin-bottom:16px;min-height:24px}
+#view-repo .repo-panel-head strong{font-size:14px}
+#view-repo .repo-file-list{max-height:300px;min-height:94px;border:1px solid #f0eff5;border-radius:10px;background:#fcfcfe;padding:5px 10px}
+#view-repo .repo-file-row{padding:11px 9px;border-radius:7px;border-bottom:1px solid #f0eff5;font-size:12px}
+#view-repo .repo-file-row:last-child{border-bottom:0}
+#view-repo .repo-file-row:hover{background:#f1efff}
+#view-repo .repo-editor .repo-panel-head{margin-bottom:18px}
+#view-repo .repo-editor .repo-label,#view-repo .repo-commit-row label{margin:14px 0 7px;font-size:11px;color:#49485d}
+#view-repo .repo-path-input,#view-repo .repo-commit-row input,#view-repo .repo-publish-row input{width:100%;min-width:0;min-height:43px;padding:11px 13px;border:1px solid #e3e3ed;border-radius:9px;background:#fff;font-size:12px}
+#view-repo .repo-code{width:100%;min-height:330px;margin-top:12px;padding:15px;border:1px solid #e3e3ed;border-radius:10px;background:#fbfbfd;font:12px/1.65 Consolas,Monaco,monospace;resize:vertical}
+#view-repo .repo-editor-actions{align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #f0eff5}
+#view-repo .repo-editor-actions .muted{max-width:470px;font-size:11px}
+#view-repo .repo-editor-actions .primary{min-height:42px;padding:11px 18px}
+#view-repo .repo-review{margin-top:16px}
+#view-repo .repo-review .repo-panel-head{align-items:flex-start}
+#view-repo .repo-review .repo-panel-head p{margin-top:6px}
+#view-repo .repo-change-summary{padding:14px 15px;border:1px solid #e9e5ff;border-radius:10px;background:#f8f7ff;line-height:1.5}
+#view-repo .repo-changes-list{margin-top:12px;gap:8px}
+#view-repo .repo-change-item{padding:12px 13px;border-radius:9px;background:#fcfcfe}
+#view-repo .repo-publish-row{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding-top:16px;border-top:1px solid #f0eff5}
+#view-repo .repo-publish-row label{grid-column:1/-1;margin:0 0 -3px}
+#view-repo .repo-publish-row .primary{min-height:43px;padding:11px 17px}
+#view-repo .repo-pr-status{padding:11px 13px;border-radius:8px;background:#f8f8fb;line-height:1.55}
+#view-repo button:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:1150px){#view-repo .repo-layout{grid-template-columns:minmax(260px,.9fr) minmax(0,1.3fr);align-items:start}#view-repo .repo-file-list{max-height:480px}#view-repo .repo-editor{min-width:0}}
+@media(max-width:650px){#view-repo .section-intro{gap:12px}#view-repo .repo-branch-pill{max-width:100%}#view-repo .repo-toolbar{padding:14px}#view-repo .repo-actions .small-btn{flex:1 1 calc(50% - 8px)}#view-repo .repo-browser,#view-repo .repo-editor,#view-repo .repo-review{padding:15px}#view-repo .repo-code{min-height:260px}#view-repo .repo-editor-actions{align-items:stretch;flex-direction:column}#view-repo .repo-editor-actions .primary{width:100%}#view-repo .repo-publish-row{grid-template-columns:1fr}#view-repo .repo-publish-row label{grid-column:auto}#view-repo .repo-publish-row .primary{width:100%}}
