@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const login = $("loginLanding"), dashboard = $("clientDashboard"), projectView = $("projectView");
   const grid = $("dashboardProjectGrid");
-  let currentClient = null, allProjects = [], currentFilter = "all";
+  let currentClient = null, allProjects = [], currentFilter = "all", reviewExpiryTimer = null;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const api = async (path, options = {}) => {
     const response = await fetch(`/api${path}`, { credentials: "same-origin", cache: "no-store", ...options,
@@ -58,9 +58,11 @@
     const thumb = image
       ? `<div class="project-thumb has-image"><img src="${esc(image)}" alt="" loading="lazy"></div>`
       : `<div class="project-thumb project-thumb-placeholder"><i class="bi ${projectIcon(project)}"></i><span>Preview artwork</span></div>`;
-    const download = project.packageAvailable
-      ? `<span class="project-card-download"><i class="bi bi-download"></i> Package ready</span>`
-      : `<span class="project-card-download is-pending"><i class="bi bi-hourglass-split"></i> Package pending</span>`;
+    const download = status === "review"
+      ? `<span class="project-card-download is-pending"><i class="bi bi-chat-left-text"></i> Comment on project</span>`
+      : project.packageAvailable
+        ? `<span class="project-card-download"><i class="bi bi-download"></i> Package ready</span>`
+        : `<span class="project-card-download is-pending"><i class="bi bi-hourglass-split"></i> Package pending</span>`;
     return `<button type="button" class="project-card" data-project-id="${esc(project.id)}" data-status="${status}" aria-label="Open ${esc(project.title)}">${thumb}<span class="project-card-body"><span class="project-card-top"><span class="project-card-category">${esc(project.category || "Creative project")}</span><span class="project-status status-${status}">${esc(statusLabel(project))}</span></span><strong class="project-card-title">${esc(project.title)}</strong><span class="project-card-code">${esc(project.code || project.id)}</span><span class="project-card-bottom">${download}<i class="bi bi-arrow-up-right-circle"></i></span></span></button>`;
   }
   function renderProjects() {
@@ -77,7 +79,73 @@
     const result = await api("/projects");
     allProjects = Array.isArray(result.projects) ? result.projects : [];
     renderProjects();
+    scheduleReviewExpiry();
   }
+  function messageDate(value) {
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? String(value || '') : d.toLocaleString(undefined, {dateStyle:'medium',timeStyle:'short'});
+  }
+  function renderConversation(target, messages, emptyText) {
+    target.innerHTML = messages.length ? messages.map(m => {
+      const mine = m.sender_role === 'client';
+      const role = mine ? 'You' : 'Victorious Visuals';
+      const css = mine ? 'is-client' : 'is-team';
+      return '<article class="conversation-message ' + css + '"><div class="conversation-message-meta"><strong>' + role + '</strong><time>' + esc(messageDate(m.created_at)) + '</time></div><p>' + esc(m.message) + '</p></article>';
+    }).join('') : '<p class="conversation-empty">' + esc(emptyText) + '</p>';
+    target.scrollTop = target.scrollHeight;
+  }
+  async function loadClientMessages() {
+    const list = $('clientMessagesList');
+    if (!list || !currentClient) return;
+    try {
+      const result = await api('/messages');
+      renderConversation(list, result.messages || [], 'No messages yet. Send a message and our team will get back to you here.');
+    } catch (error) { list.innerHTML = '<p class="conversation-empty" role="alert">' + esc(error.message) + '</p>'; }
+  }
+  async function sendClientMessage(event) {
+    event.preventDefault();
+    const input = $('clientMessageInput'), button = $('clientMessageSend'), message = input.value.trim();
+    if (!message) return;
+    button.disabled = true; button.textContent = 'Sending…';
+    try {
+      await api('/messages', {method:'POST',body:JSON.stringify({message})});
+      input.value = '';
+      await loadClientMessages();
+    } catch (error) { window.alert(error.message); }
+    finally { button.disabled = false; button.innerHTML = '<i class="bi bi-send"></i> Send message'; }
+  }
+  async function loadProjectComments(projectId) {
+    const list = $('projectCommentsList');
+    if (!list || !projectId) return;
+    list.innerHTML = '<p class="conversation-empty">Loading project comments…</p>';
+    try {
+      const result = await api('/projects/' + encodeURIComponent(projectId) + '/comments');
+      renderConversation(list, result.messages || [], 'No comments yet. Add the first comment about this project.');
+    } catch (error) { list.innerHTML = '<p class="conversation-empty" role="alert">' + esc(error.message) + '</p>'; }
+  }
+  async function sendProjectComment(event) {
+    event.preventDefault();
+    const input = $('projectCommentInput'), button = $('projectCommentSend'), project = window.VV_ACTIVE_PROJECT, message = input.value.trim();
+    if (!project || !message) return;
+    button.disabled = true; button.textContent = 'Sending…';
+    try {
+      await api('/projects/' + encodeURIComponent(project.id) + '/comments', {method:'POST',body:JSON.stringify({message})});
+      input.value = '';
+      await loadProjectComments(project.id);
+    } catch (error) { window.alert(error.message); }
+    finally { button.disabled = false; button.innerHTML = '<i class="bi bi-send"></i> Send comment'; }
+  }
+  function scheduleReviewExpiry() {
+    if (reviewExpiryTimer) clearTimeout(reviewExpiryTimer);
+    const now = Date.now();
+    const expiryTimes = allProjects.filter(p => statusKey(p) === 'review' && p.createdAt)
+      .map(p => new Date(p.createdAt).getTime() + 21 * 86400000)
+      .filter(t => Number.isFinite(t) && t > now);
+    if (!expiryTimes.length) return;
+    const nextExpiry = Math.min(...expiryTimes);
+    reviewExpiryTimer = setTimeout(() => loadDashboard().catch(() => {}), Math.min(2147000000, Math.max(1000, nextExpiry - now + 1000)));
+  }
+
   async function openProjectById(id) {
     try {
       const result = await api(`/projects/${encodeURIComponent(id)}`);
@@ -99,6 +167,7 @@
       currentClient = result.client;
       setClientIdentity(currentClient);
       await loadDashboard();
+      await loadClientMessages();
       showDashboard();
       const requestedId = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("ref") || new URLSearchParams(location.search).get("project");
       if (requestedId) await openProjectById(requestedId);
@@ -156,6 +225,8 @@
     });
   }
   $("clientLoginForm").addEventListener("submit", signIn);
+  $("clientMessageForm").addEventListener("submit", sendClientMessage);
+  $("projectCommentForm").addEventListener("submit", sendProjectComment);
   $("logoutButton").addEventListener("click", signOut);
   $("togglePassword").addEventListener("click", () => {
     const input = $("clientPassword"), visible = input.type === "password";
@@ -172,14 +243,21 @@
     api,
     showDashboard,
     openProject(project) { login.hidden = true; dashboard.hidden = true; window.VV_ACTIVE_PROJECT = project; document.dispatchEvent(new CustomEvent("vv:open-project", { detail: project })); },
-    refresh: loadDashboard
+    refresh: loadDashboard,
+    loadProjectComments,
+    openMessages() {
+      showDashboard();
+      const section = $("clientMessagesSection");
+      section?.scrollIntoView({behavior:"smooth",block:"start"});
+      $("clientMessageInput")?.focus({preventScroll:true});
+    }
   };
   async function init() {
     try {
       const session = await api("/session");
       if (!session.authenticated) { showLogin(); return; }
       currentClient = session.client; setClientIdentity(currentClient);
-      await loadDashboard(); showDashboard();
+      await loadDashboard(); await loadClientMessages(); showDashboard();
       const requestedId = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("ref") || new URLSearchParams(location.search).get("project");
       if (requestedId) await openProjectById(requestedId);
     } catch (_) {
