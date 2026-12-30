@@ -80,3 +80,17 @@
 #view-repo button:disabled{opacity:.45;cursor:not-allowed}
 @media(min-width:1150px){#view-repo .repo-layout{grid-template-columns:minmax(260px,.9fr) minmax(0,1.3fr);align-items:start}#view-repo .repo-file-list{max-height:480px}#view-repo .repo-editor{min-width:0}}
 @media(max-width:650px){#view-repo .section-intro{gap:12px}#view-repo .repo-branch-pill{max-width:100%}#view-repo .repo-toolbar{padding:14px}#view-repo .repo-actions .small-btn{flex:1 1 calc(50% - 8px)}#view-repo .repo-browser,#view-repo .repo-editor,#view-repo .repo-review{padding:15px}#view-repo .repo-code{min-height:260px}#view-repo .repo-editor-actions{align-items:stretch;flex-direction:column}#view-repo .repo-editor-actions .primary{width:100%}#view-repo .repo-publish-row{grid-template-columns:1fr}#view-repo .repo-publish-row label{grid-column:auto}#view-repo .repo-publish-row .primary{width:100%}}
+
+/* Repo editor productivity tools */
+#view-repo .repo-editor-tools{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:12px;padding:8px;border:1px solid #e8e8f0;border-bottom:0;border-radius:10px 10px 0 0;background:#f8f8fc}
+#view-repo .repo-tool-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#view-repo .repo-tool-btn{min-height:31px;padding:5px 10px;border:1px solid #e3e3ed;border-radius:6px;background:#fff;color:#44445b;font-size:11px;font-weight:600}
+#view-repo .repo-tool-btn:hover{border-color:#9b90e8;background:#f5f3ff;color:#5948c6}
+#view-repo .repo-editor-shortcuts{color:#88889b;font-size:10px}
+#view-repo .repo-find-panel{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px;border:1px solid #e8e8f0;border-bottom:0;background:#fff}
+#view-repo .repo-find-panel[hidden]{display:none}
+#view-repo .repo-find-panel input{min-width:120px;flex:1 1 130px;padding:7px 9px;border:1px solid #e3e3ed;border-radius:6px;font-size:12px}
+#view-repo .repo-find-count{color:#77788d;font-size:10px}
+#view-repo .repo-code{display:block;margin-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;tab-size:2;white-space:pre;overflow:auto;line-height:1.65}
+#view-repo .repo-editor-statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 11px;border:1px solid #e3e3ed;border-top:0;border-radius:0 0 8px 8px;background:#f8f8fc;color:#77788d;font:10px Consolas,monospace}
+@media(max-width:650px){#view-repo .repo-editor-shortcuts{width:100%}#view-repo .repo-find-panel input{flex-basis:100%}#view-repo .repo-editor-statusbar{font-size:9px}}
