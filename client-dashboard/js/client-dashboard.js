@@ -24,6 +24,22 @@
     login.hidden = true; dashboard.hidden = false; projectView.hidden = true;
     window.scrollTo({top: 0, behavior: "smooth"});
   }
+  function switchDashboardTab(tab) {
+    const conversations = tab === "conversations";
+    const projectsPanel = $("projectsTabPanel");
+    const conversationsPanel = $("conversationsTabPanel");
+    const projectsButton = $("projectsTabButton");
+    const conversationsButton = $("conversationsTabButton");
+    if (!projectsPanel || !conversationsPanel || !projectsButton || !conversationsButton) return;
+    projectsPanel.hidden = conversations;
+    conversationsPanel.hidden = !conversations;
+    projectsPanel.classList.toggle("is-active", !conversations);
+    conversationsPanel.classList.toggle("is-active", conversations);
+    projectsButton.classList.toggle("is-active", !conversations);
+    conversationsButton.classList.toggle("is-active", conversations);
+    projectsButton.setAttribute("aria-selected", String(!conversations));
+    conversationsButton.setAttribute("aria-selected", String(conversations));
+  }
   function setClientIdentity(client) {
     const name = String(client?.name || "").trim();
     $("dashboardClientName").textContent = name || "there";
@@ -239,6 +255,9 @@
     document.querySelectorAll(".project-filter").forEach(b => b.classList.toggle("is-active", b === button));
     renderProjects();
   }));
+  document.querySelectorAll("[data-dashboard-tab]").forEach(button => button.addEventListener("click", () => {
+    switchDashboardTab(button.dataset.dashboardTab);
+  }));
   window.VV_PORTAL = {
     api,
     showDashboard,
@@ -247,8 +266,7 @@
     loadProjectComments,
     openMessages() {
       showDashboard();
-      const section = $("clientMessagesSection");
-      section?.scrollIntoView({behavior:"smooth",block:"start"});
+      switchDashboardTab("conversations");
       $("clientMessageInput")?.focus({preventScroll:true});
     }
   };
