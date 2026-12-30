@@ -2261,11 +2261,6 @@ main,
         }, 560);
     }
 
-    steps.forEach(function(step) {
-        step.querySelectorAll(".discovery-option").forEach(function(button) {
-            button.addEventListener("click", handleSelection);
-        });
-    });
     registrationForm.classList.add("discovery-registration-hidden");
     showStep();
 })();
