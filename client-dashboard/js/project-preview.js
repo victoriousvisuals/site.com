@@ -42,7 +42,11 @@
     image.addEventListener("click", () => openLightbox(image.src, image.alt)); stage.appendChild(image);
     const feedbackText = `Hello Victorious Visuals, I would like to share feedback on project ${project.code || project.id} — ${project.title}.`;
     $("feedbackBtn").href = `https://wa.me/${window.VV_PORTAL_CONFIG.feedbackPhone}?text=${encodeURIComponent(feedbackText)}`;
-    const download = $("downloadPackageBtn"); download.hidden = false; download.disabled = false; download.innerHTML = '<i class="bi bi-download"></i> Download project package';
+    const isReview = String(project.status || "").toLowerCase() === "review";
+    const download = $("downloadPackageBtn"); download.hidden = isReview; download.disabled = false; download.innerHTML = '<i class="bi bi-download"></i> Download project package';
+    const commentsSection = $("projectCommentsSection");
+    commentsSection.hidden = !isReview;
+    if (isReview) window.VV_PORTAL.loadProjectComments(project.id);
     document.title = `${project.title} | Project Preview — Victorious Visuals`;
     setZoom(1); window.scrollTo({top: 0, behavior: "smooth"});
   }
@@ -98,6 +102,7 @@
   $("lightboxClose").addEventListener("click", closeLightbox); $("lightbox").addEventListener("click", e => { if (e.target === $("lightbox")) closeLightbox(); });
   $("lightboxZoom").addEventListener("click", () => { const img = $("lightboxImage"), enlarged = img.dataset.zoomed !== "true"; img.style.transform = enlarged ? "scale(1.6)" : "scale(1)"; img.dataset.zoomed = String(enlarged); $("lightboxZoom").textContent = enlarged ? "Reset zoom" : "Zoom in"; });
   $("downloadPackageBtn").addEventListener("click", openDownloadConfirmation);
+  $("contactBtn").addEventListener("click", () => window.VV_PORTAL.openMessages());
   $("downloadConfirmForm").addEventListener("submit", downloadPackage);
   $("closeDownloadConfirm").addEventListener("click", closeDownloadConfirmation);
   $("downloadAccessDialog").addEventListener("click", event => { if (event.target === $("downloadAccessDialog")) closeDownloadConfirmation(); });
