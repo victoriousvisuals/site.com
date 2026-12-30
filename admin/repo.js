@@ -1,30 +1,25 @@
-import { basicSetup } from "https://esm.sh/codemirror@6.0.1";
-import { EditorState, Compartment } from "https://esm.sh/@codemirror/state@6.5.2";
-import { EditorView, keymap } from "https://esm.sh/@codemirror/view@6.36.5";
-import { indentWithTab, indentUnit, indentMore, indentLess } from "https://esm.sh/@codemirror/language@6.10.8";
-import { openSearchPanel } from "https://esm.sh/@codemirror/search@6.5.10";
-import { javascript } from "https://esm.sh/@codemirror/lang-javascript@6.2.2";
-import { html as htmlLanguage } from "https://esm.sh/@codemirror/lang-html@6.4.9";
-import { css as cssLanguage } from "https://esm.sh/@codemirror/lang-css@6.3.1";
-import { json } from "https://esm.sh/@codemirror/lang-json@6.0.1";
-import { markdown } from "https://esm.sh/@codemirror/lang-markdown@6.3.2";
-import { python } from "https://esm.sh/@codemirror/lang-python@6.2.1";
-import { sql } from "https://esm.sh/@codemirror/lang-sql@6.8.0";
 (() => {
 "use strict";
 const $=id=>document.getElementById(id),API="/api/admin/repo";
-let folder="",file=null,ready=false,queue=new Map(),view=null,languageSlot=new Compartment();
+let folder="",file=null,ready=false,queue=new Map(),view=null,languageSlot=null,cm=null,pendingEditorText="",pendingLanguagePath="";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function call(path,opts={}){const h={...(opts.headers||{}),Authorization:"Bearer "+(sessionStorage.getItem("vv_admin_token")||"")};if(opts.body&&typeof opts.body==="string")h["Content-Type"]="application/json";const r=await fetch(API+path,{...opts,headers:h,cache:"no-store"});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.message||"Repository request failed.");return d}
 function say(s){$("repoEditorStatus").textContent=s}
 function editorText(){return view?view.state.doc.toString():""}
-function setEditorText(value){if(view)view.dispatch({changes:{from:0,to:view.state.doc.length,insert:String(value??"")}})}
-function languageFor(path){const ext=(path||"").split(".").pop().toLowerCase();if(["js","mjs","cjs","jsx"].includes(ext))return javascript({jsx:ext==="jsx"});if(["ts","tsx"].includes(ext))return javascript({typescript:true,jsx:ext==="tsx"});if(["html","htm"].includes(ext))return htmlLanguage();if(ext==="css")return cssLanguage();if(ext==="json"||ext==="jsonc")return json();if(["md","markdown"].includes(ext))return markdown();if(ext==="py")return python();if(ext==="sql")return sql();return []}
+function setEditorText(value){pendingEditorText=String(value??"");if(view)view.dispatch({changes:{from:0,to:view.state.doc.length,insert:pendingEditorText}})}
+function languageFor(path){if(!cm)return [];const ext=(path||"").split(".").pop().toLowerCase();if(["js","mjs","cjs","jsx"].includes(ext))return cm.javascript({jsx:ext==="jsx"});if(["ts","tsx"].includes(ext))return cm.javascript({typescript:true,jsx:ext==="tsx"});if(["html","htm"].includes(ext))return cm.html();if(ext==="css")return cm.css();if(ext==="json"||ext==="jsonc")return cm.json();if(["md","markdown"].includes(ext))return cm.markdown();if(ext==="py")return cm.python();if(ext==="sql")return cm.sql();return []}
 function updateEditorStatus(){if(!view)return;const head=view.state.selection.main.head,line=view.state.doc.lineAt(head);$("repoCursorPosition").textContent="Ln "+line.number+", Col "+(head-line.from+1);$("repoEditorCharCount").textContent=view.state.doc.length.toLocaleString()+" characters";const ext=($("repoFilePath").value||"").split(".").pop().toLowerCase();$("repoEditorLanguage").textContent=ext?ext.toUpperCase():"PLAIN TEXT"}
-function initEditor(){if(view)return;const state=EditorState.create({doc:"",extensions:[basicSetup,indentUnit.of("  "),keymap.of([{key:"Mod-s",run:()=>{if(!$("repoSaveFile").disabled)stageText();return true}},{key:"Mod-h",run:v=>{openSearchPanel(v);return true}},indentWithTab]),languageSlot.of([]),EditorView.updateListener.of(u=>{if(u.docChanged||u.selectionSet)updateEditorStatus()}),EditorView.theme({"&":{height:"100%",fontSize:"13px"},".cm-scroller":{overflow:"auto",fontFamily:"Consolas,Monaco,monospace",lineHeight:"1.65"},".cm-content":{padding:"14px 0"},".cm-gutters":{background:"#f7f7fb",borderRight:"1px solid #e8e8f0",color:"#9292a5"},".cm-activeLine":{background:"#f4f2ff"},".cm-activeLineGutter":{background:"#efedff",color:"#5546b6"}})]});view=new EditorView({state,parent:$("repoCodeEditor")});updateEditorStatus()}
+async function initEditor(){if(view)return;try{
+const [core,state,viewMod,language,searchMod,jsMod,htmlMod,cssMod,jsonMod,mdMod,pyMod,sqlMod]=await Promise.all([
+import("https://esm.sh/codemirror@6.0.1"),import("https://esm.sh/@codemirror/state@6.5.2"),import("https://esm.sh/@codemirror/view@6.36.5"),import("https://esm.sh/@codemirror/language@6.10.8"),import("https://esm.sh/@codemirror/search@6.5.10"),import("https://esm.sh/@codemirror/lang-javascript@6.2.2"),import("https://esm.sh/@codemirror/lang-html@6.4.9"),import("https://esm.sh/@codemirror/lang-css@6.3.1"),import("https://esm.sh/@codemirror/lang-json@6.0.1"),import("https://esm.sh/@codemirror/lang-markdown@6.3.2"),import("https://esm.sh/@codemirror/lang-python@6.2.1"),import("https://esm.sh/@codemirror/lang-sql@6.8.0")]);
+cm={basicSetup:core.basicSetup,EditorState:state.EditorState,Compartment:state.Compartment,EditorView:viewMod.EditorView,keymap:viewMod.keymap,indentWithTab:language.indentWithTab,indentUnit:language.indentUnit,indentMore:language.indentMore,indentLess:language.indentLess,openSearchPanel:searchMod.openSearchPanel,javascript:jsMod.javascript,html:htmlMod.html,css:cssMod.css,json:jsonMod.json,markdown:mdMod.markdown,python:pyMod.python,sql:sqlMod.sql};
+languageSlot=new cm.Compartment();
+const stateValue=cm.EditorState.create({doc:pendingEditorText,extensions:[cm.basicSetup,cm.indentUnit.of("  "),cm.keymap.of([{key:"Mod-s",run:()=>{if(!$("repoSaveFile").disabled)stageText();return true}},{key:"Mod-h",run:v=>{cm.openSearchPanel(v);return true}},cm.indentWithTab]),languageSlot.of(languageFor(pendingLanguagePath)),cm.EditorView.updateListener.of(u=>{if(u.docChanged||u.selectionSet)updateEditorStatus()}),cm.EditorView.theme({"&":{height:"100%",fontSize:"13px"},".cm-scroller":{overflow:"auto",fontFamily:"Consolas,Monaco,monospace",lineHeight:"1.65"},".cm-content":{padding:"14px 0"},".cm-gutters":{background:"#f7f7fb",borderRight:"1px solid #e8e8f0",color:"#9292a5"},".cm-activeLine":{background:"#f4f2ff"},".cm-activeLineGutter":{background:"#efedff",color:"#5546b6"}})]});
+view=new cm.EditorView({state:stateValue,parent:$("repoCodeEditor")});updateEditorStatus();
+}catch(error){say("Code editor could not load: "+(error.message||"Check your connection and refresh."));console.error("Repo CodeMirror initialization failed",error)}}
 function setEditorLanguage(path){if(view)view.dispatch({effects:languageSlot.reconfigure(languageFor(path))})}
 function focusEditor(){if(view)view.focus()}
-function editorAction(){if(view){focusEditor();openSearchPanel(view)}}
+function editorAction(){if(view&&cm){focusEditor();cm.openSearchPanel(view)}}
 
 function parent(p){return p.includes("/")?p.slice(0,p.lastIndexOf("/")):""}
 function size(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB"}
@@ -45,7 +40,7 @@ async function commit(){const a=[...queue.values()];if(!a.length)return;const ms
 
 async function loadRepoManagement(){if(!ready){$("repoFileList").addEventListener("click",e=>{const b=e.target.closest("[data-path]");if(!b)return;b.dataset.type==="dir"?browse(b.dataset.path):openFile(b.dataset.path)});$("repoRefresh").addEventListener("click",()=>browse(folder));$("repoUp").addEventListener("click",()=>browse(parent(folder)));$("repoBreadcrumb").addEventListener("click",()=>browse(""));$("repoNewFile").addEventListener("click",newFile);$("repoNewFolder").addEventListener("click",createFolder);$("repoDeleteFolder").addEventListener("click",deleteFolder);$("repoSaveFile").addEventListener("click",stageText);$("repoDeleteFile").addEventListener("click",deleteFile);$("repoFilePath").addEventListener("input",()=>{setEditorLanguage($("repoFilePath").value);if(file&&$("repoFilePath").value.trim()!==file.path){file=null;$("repoDeleteFile").disabled=true}});$("repoUpload").addEventListener("click",()=>$("repoUploadInput").click());$("repoUploadInput").addEventListener("change",async e=>{await upload(e.target.files);e.target.value=""});$("repoUploadFolder").addEventListener("click",()=>$("repoFolderInput").click());$("repoFolderInput").addEventListener("change",async e=>{await upload(e.target.files);e.target.value=""});$("repoChangesList").addEventListener("click",e=>{const b=e.target.closest("[data-unstage]");if(b){queue.delete(b.dataset.unstage);render()}});$("repoPublish").addEventListener("click",commit);
 initEditor();
-$("repoFindBtn").addEventListener("click",editorAction);$("repoReplaceBtn").addEventListener("click",editorAction);$("repoIndentBtn").addEventListener("click",()=>{if(view){focusEditor();indentMore(view)}});$("repoOutdentBtn").addEventListener("click",()=>{if(view){focusEditor();indentLess(view)}});$("repoSelectAllBtn").addEventListener("click",()=>{if(view){focusEditor();view.dispatch({selection:{anchor:0,head:view.state.doc.length}})}});updateEditorStatus();
+$("repoFindBtn").addEventListener("click",editorAction);$("repoReplaceBtn").addEventListener("click",editorAction);$("repoIndentBtn").addEventListener("click",()=>{if(view){focusEditor();cm.indentMore(view)}});$("repoOutdentBtn").addEventListener("click",()=>{if(view){focusEditor();cm.indentLess(view)}});$("repoSelectAllBtn").addEventListener("click",()=>{if(view){focusEditor();view.dispatch({selection:{anchor:0,head:view.state.doc.length}})}});updateEditorStatus();
 ready=true;render()}await browse(folder)}
 window.loadRepoManagement=loadRepoManagement;
 })();
