@@ -120,3 +120,32 @@
 #view-repo .repo-find-panel input{min-width:120px;flex:1 1 130px;padding:7px 9px;border:1px solid #e3e3ed;border-radius:6px;font-size:12px}
 #view-repo .repo-editor-statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 11px;border:1px solid #e3e3ed;border-top:0;border-radius:0 0 8px 8px;background:#f8f8fc;color:#77788d;font:10px Consolas,monospace}
 @media(max-width:650px){#view-repo #repoCodeEditor.repo-code{height:390px;min-height:280px}#view-repo .repo-editor-statusbar{font-size:9px}}
+
+
+/* Client communication workspace */
+.communication-layout{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.4fr);gap:15px;align-items:stretch}
+.communication-thread-list,.communication-chat{min-width:0;overflow:hidden}
+.communication-thread-items{display:grid;gap:0;max-height:620px;overflow:auto;padding:0 12px 12px}
+.communication-thread{position:relative;display:grid;gap:5px;width:100%;padding:13px 12px;border:0;border-top:1px solid #f0f0f5;background:#fff;text-align:left;color:var(--ink);cursor:pointer}
+.communication-thread:hover,.communication-thread.is-active{background:#f8f7ff}
+.communication-thread.is-active{box-shadow:inset 3px 0 var(--purple)}
+.communication-thread strong{font-size:12px;font-weight:800}
+.communication-thread span{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.communication-thread small{font-size:9px;color:#8a8a9d}
+.communication-thread em{position:absolute;right:12px;top:12px;padding:4px 7px;border-radius:20px;background:#efedff;color:#5948c6;font-size:9px;font-style:normal;font-weight:800}
+.communication-chat{display:flex;flex-direction:column;min-height:500px}
+.admin-conversation{display:flex;flex:1;flex-direction:column;gap:10px;min-height:260px;max-height:570px;overflow:auto;padding:14px 18px;background:#fcfcfe}
+.admin-message{max-width:84%;padding:11px 13px;border:1px solid #e7e7ef;border-radius:11px;background:#fff;align-self:flex-start}
+.admin-message.from-admin{align-self:flex-end;background:#f1efff;border-color:#e3dfff}
+.admin-message-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.admin-message-meta strong{font-size:10px;color:#5145a7}
+.admin-message-meta time{font-size:9px;color:#85859a}
+.admin-message p{margin:0;font-size:11px;line-height:1.65;color:#38384f;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-compose{display:grid;gap:8px;padding:15px 18px;border-top:1px solid var(--line)}
+.admin-compose label{font-size:11px;font-weight:800;color:#48475c}
+.admin-compose textarea{width:100%;min-height:78px;resize:vertical;padding:11px 12px;border:1px solid #e0e0eb;border-radius:8px;background:#fff;color:var(--ink);font:12px/1.6 'DM Sans',sans-serif}
+.admin-compose textarea:focus{outline:0;border-color:#8f82df;box-shadow:0 0 0 3px #6b5bd21a}
+.admin-compose .primary{justify-self:end;min-width:130px}
+.admin-compose .primary:disabled,.admin-compose textarea:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.communication-layout{grid-template-columns:1fr}.communication-thread-items{max-height:280px}.communication-chat{min-height:430px}}
+@media(max-width:650px){.communication-layout{gap:12px}.communication-thread-list .panel-head,.communication-chat .panel-head{align-items:flex-start;flex-direction:column}.admin-conversation{padding:12px;max-height:460px}.admin-message{max-width:95%}.admin-compose{padding:13px}.admin-compose .primary{width:100%}}
