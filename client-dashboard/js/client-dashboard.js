@@ -116,8 +116,16 @@
   }
   const navToggle = $("clientNavToggle");
   const navCollapse = $("navbarNav");
+  const helpItem = document.querySelector(".vv-help-dropdown");
+  const helpToggle = $("helpDropdown");
   if (navToggle && navCollapse) {
+    const closeHelp = () => {
+      if (!helpItem || !helpToggle) return;
+      helpItem.classList.remove("is-open");
+      helpToggle.setAttribute("aria-expanded", "false");
+    };
     const closeNav = () => {
+      closeHelp();
       navCollapse.classList.remove("vv-mobile-nav-open");
       navToggle.setAttribute("aria-expanded", "false");
       navToggle.setAttribute("aria-label", "Open navigation menu");
@@ -126,8 +134,19 @@
       const isOpen = navCollapse.classList.toggle("vv-mobile-nav-open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
       navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      if (!isOpen) closeHelp();
     });
-    navCollapse.querySelectorAll(".navbar-nav a").forEach(link => link.addEventListener("click", closeNav));
+    if (helpItem && helpToggle) {
+      helpToggle.addEventListener("click", event => {
+        if (window.innerWidth >= 992) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const isOpen = helpItem.classList.toggle("is-open");
+        helpToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      helpItem.querySelectorAll(".dropdown-menu a").forEach(link => link.addEventListener("click", closeNav));
+    }
+    navCollapse.querySelectorAll(".navbar-nav > .nav-item:not(.vv-help-dropdown) > a").forEach(link => link.addEventListener("click", closeNav));
     window.addEventListener("resize", () => { if (window.innerWidth >= 992) closeNav(); });
   }
   $("clientLoginForm").addEventListener("submit", signIn);
