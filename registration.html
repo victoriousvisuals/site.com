@@ -1737,6 +1737,19 @@ main,
 .registration-page #backToDetails:active{transform:translateY(0);box-shadow:0 4px 10px rgba(16,60,70,.08)}
 .registration-page #backToDetails:focus-visible{outline:3px solid rgba(0,158,170,.25);outline-offset:3px}
 @media(max-width:640px){.registration-page .discovery-step .discovery-options{grid-template-columns:1fr}.registration-page .discovery-nav button{flex:1}.registration-page .credentials-step-actions>*{width:100%}}
+
+/* Automatic question transition and required legal consent */
+.registration-page .discovery-nav{display:none!important}
+.registration-page .discovery-step.is-transitioning .discovery-options{opacity:.45;filter:blur(1px);pointer-events:none}
+.registration-page .discovery-loading{display:flex;align-items:center;justify-content:center;gap:11px;margin:18px auto 0;padding:13px 16px;border:1px solid rgba(0,158,170,.14);border-radius:12px;background:#f3fbfb;color:#087d86;font-size:13px;font-weight:650;animation:discoveryStepIn .2s ease both}
+.registration-page .discovery-loading-spinner{width:19px;height:19px;border:2px solid rgba(0,158,170,.2);border-top-color:#009eaa;border-radius:50%;animation:spin .7s linear infinite;flex:0 0 19px}
+.registration-page .discovery-option:disabled{cursor:wait}
+.registration-page .registration-terms-consent{display:flex;align-items:flex-start;gap:11px;margin:22px 0 6px;padding:15px 16px;border:1px solid #e1ebed;border-radius:12px;background:#f8fbfc;color:#586970;font-size:13px;line-height:1.65;cursor:pointer}
+.registration-page .registration-terms-consent input{flex:0 0 18px;width:18px;height:18px;margin:3px 0 0;accent-color:#009eaa}
+.registration-page .registration-terms-consent a{color:#008b95;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.registration-page .registration-terms-consent a:hover{color:#005e66}
+.registration-page .registration-terms-consent:has(input:focus-visible){outline:3px solid rgba(0,158,170,.18);outline-offset:2px}
+
 </style>
   <link rel="stylesheet" href="/css/vv-engagement.css?v=20261228-newsletter5">
 </head>
@@ -1964,15 +1977,6 @@ main,
                     </div>
                 </section>
 
-                <div class="discovery-nav" aria-label="Question navigation">
-                    <button type="button" class="discovery-back" id="discoveryBack" disabled>
-                        <i class="bi bi-arrow-left"></i> Back
-                    </button>
-                    <button type="button" class="discovery-next" id="discoveryNext" disabled>
-                        Continue <i class="bi bi-arrow-right"></i>
-                    </button>
-                </div>
-
                 <div class="discovery-note">
                     <i class="bi bi-shield-check"></i>
                     Your answers help us understand our clients and improve our services.
@@ -2130,6 +2134,10 @@ main,
                             <input class="form-control" type="password" id="confirm_client_password" name="confirm_password" placeholder="Enter your passkey again" minlength="12" maxlength="34" autocomplete="new-password">
                         </div>
                     </div>
+                    <label class="registration-terms-consent" for="registrationTerms">
+                        <input type="checkbox" id="registrationTerms" name="terms_accepted" value="yes" required>
+                        <span>By continuing, you agree to our <a href="/termsandconditions.html" target="_blank" rel="noopener">Terms and Conditions</a>. Please also review our <a href="/privacypolicy.html" target="_blank" rel="noopener">Privacy Policy</a> to understand how we collect and use your information.</span>
+                    </label>
                     <div class="credentials-step-actions">
                         <button type="button" class="discovery-back" id="backToDetails"><i class="bi bi-arrow-left"></i> Back to Form</button>
                         <button type="submit" class="submit-button" id="submitButton">Create My Client Dashboard <i class="bi bi-check2-circle"></i></button>
@@ -2180,67 +2188,86 @@ main,
 
 
 /* ============================================================
-   CLIENT DISCOVERY — ONE QUESTION AT A TIME
-   No progress bar; the client controls Back and Continue.
+   CLIENT DISCOVERY — AUTOMATIC QUESTION FLOW
+   Each selection is saved, then the next question loads with
+   a short, accessible transition experience.
 ============================================================ */
 (function () {
     const discovery = document.getElementById("clientDiscovery");
     if (!discovery) return;
     const steps = Array.from(discovery.querySelectorAll(".discovery-step"));
     const registrationForm = document.getElementById("registrationForm");
-    const backButton = document.getElementById("discoveryBack");
-    const nextButton = document.getElementById("discoveryNext");
     const hiddenMap = {1:"discovery_referral_source",2:"discovery_country",3:"discovery_client_type",4:"discovery_service_interest"};
-    const answers = {};
     let currentStep = 1;
-    function currentAnswer(){ return answers[currentStep] || ""; }
-    function updateUI(){
-        steps.forEach(function(step){
+    let transitioning = false;
+
+    function showStep() {
+        steps.forEach(function(step) {
             const active = Number(step.dataset.step) === currentStep;
             step.classList.toggle("active", active);
             step.setAttribute("aria-hidden", active ? "false" : "true");
-        });
-        const activeStep = steps[currentStep - 1];
-        if(activeStep) activeStep.querySelectorAll(".discovery-option").forEach(function(button){
-            button.classList.toggle("selected", button.dataset.value === currentAnswer());
-        });
-        backButton.disabled = currentStep === 1;
-        nextButton.disabled = !currentAnswer();
-        nextButton.innerHTML = currentStep === steps.length
-            ? 'Continue to Registration <i class="bi bi-arrow-right"></i>'
-            : 'Continue <i class="bi bi-arrow-right"></i>';
-    }
-    steps.forEach(function(step){
-        const stepNumber = Number(step.dataset.step);
-        step.querySelectorAll(".discovery-option").forEach(function(button){
-            button.addEventListener("click", function(){
-                answers[stepNumber] = button.dataset.value || "";
-                const hidden = document.getElementById(hiddenMap[stepNumber]);
-                if(hidden) hidden.value = answers[stepNumber];
-                updateUI();
+            step.classList.remove("is-transitioning");
+            step.removeAttribute("aria-busy");
+            const loader = step.querySelector(".discovery-loading");
+            if (loader) loader.remove();
+            step.querySelectorAll(".discovery-option").forEach(function(button) {
+                button.disabled = false;
+                button.classList.remove("selected");
             });
         });
-    });
-    nextButton.addEventListener("click", function(){
-        if(!currentAnswer()) return;
-        if(currentStep < steps.length){
-            currentStep += 1;
-            updateUI();
-            discovery.scrollIntoView({behavior:"smooth",block:"start"});
-            return;
-        }
-        discovery.hidden = true;
-        registrationForm.classList.remove("discovery-registration-hidden");
-        registrationForm.scrollIntoView({behavior:"smooth",block:"start"});
-    });
-    backButton.addEventListener("click", function(){
-        if(currentStep <= 1) return;
-        currentStep -= 1;
-        updateUI();
-        discovery.scrollIntoView({behavior:"smooth",block:"start"});
+        const activeStep = steps[currentStep - 1];
+        if (activeStep) activeStep.querySelectorAll(".discovery-option").forEach(function(button) {
+            button.addEventListener("click", handleSelection, {once:true});
+        });
+    }
+
+    function handleSelection(event) {
+        if (transitioning) return;
+        const button = event.currentTarget;
+        const step = button.closest(".discovery-step");
+        const stepNumber = Number(step.dataset.step);
+        const answer = button.dataset.value || "";
+        if (!answer) return;
+
+        transitioning = true;
+        const hidden = document.getElementById(hiddenMap[stepNumber]);
+        if (hidden) hidden.value = answer;
+
+        step.querySelectorAll(".discovery-option").forEach(function(option) {
+            option.disabled = true;
+            option.classList.toggle("selected", option === button);
+        });
+
+        step.classList.add("is-transitioning");
+        step.setAttribute("aria-busy", "true");
+        const loader = document.createElement("div");
+        loader.className = "discovery-loading";
+        loader.setAttribute("role", "status");
+        loader.innerHTML = '<span class="discovery-loading-spinner" aria-hidden="true"></span><span>Loading the next question…</span>';
+        step.appendChild(loader);
+
+        window.setTimeout(function() {
+            if (currentStep < steps.length) {
+                currentStep += 1;
+                showStep();
+                discovery.scrollIntoView({behavior:"smooth", block:"start"});
+                transitioning = false;
+                return;
+            }
+            discovery.hidden = true;
+            registrationForm.classList.remove("discovery-registration-hidden");
+            registrationForm.scrollIntoView({behavior:"smooth", block:"start"});
+            transitioning = false;
+        }, 560);
+    }
+
+    steps.forEach(function(step) {
+        step.querySelectorAll(".discovery-option").forEach(function(button) {
+            button.addEventListener("click", handleSelection);
+        });
     });
     registrationForm.classList.add("discovery-registration-hidden");
-    updateUI();
+    showStep();
 })();
 
 /* ============================================================
@@ -2779,6 +2806,13 @@ form.addEventListener(
             valid = false;
         }
 
+
+        const termsCheckbox = document.getElementById("registrationTerms");
+        if (!termsCheckbox || !termsCheckbox.checked) {
+            showError("Please accept the Terms and Conditions before creating your client dashboard.");
+            if (termsCheckbox) termsCheckbox.focus();
+            return;
+        }
 
         const chosenUsername = normalizeUsername(usernameInput.value);
         if (!usernameFormatIsValid(chosenUsername)) {
