@@ -7768,3 +7768,36 @@ footer.site-footer .vv-newsletter,
 @media(min-width:992px) {
   .vv-help-dropdown > .dropdown-menu {z-index:1055;}
 }
+
+
+/* Stable navbar active underline: each tab owns the exact width of its label. */
+@media (min-width: 992px) {
+  .navbar.navbar-expand-lg .navbar-nav { align-items:center; }
+  .navbar.navbar-expand-lg .navbar-nav > .nav-item {
+    display:flex;
+    flex:0 0 auto;
+    align-items:center;
+    width:auto;
+  }
+  .navbar.navbar-expand-lg .navbar-nav > .nav-item > .nav-link {
+    display:inline-flex !important;
+    flex:0 0 auto;
+    align-items:center;
+    justify-content:center;
+    width:max-content !important;
+    min-width:0;
+    white-space:nowrap;
+    position:relative;
+    transform:none;
+  }
+  .navbar.navbar-expand-lg .navbar-nav > .nav-item > .nav-link::after {
+    left:50% !important;
+    right:auto !important;
+    width:0;
+    transform:translateX(-50%);
+  }
+  .navbar.navbar-expand-lg .navbar-nav > .nav-item > .nav-link.active::after,
+  .navbar.navbar-expand-lg .navbar-nav > .nav-item > .nav-link:hover::after {
+    width:70%;
+  }
+}
