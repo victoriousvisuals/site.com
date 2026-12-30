@@ -39,6 +39,7 @@
     conversationsButton.classList.toggle("is-active", conversations);
     projectsButton.setAttribute("aria-selected", String(!conversations));
     conversationsButton.setAttribute("aria-selected", String(conversations));
+    if (conversations) loadClientMessages();
   }
   function setClientIdentity(client) {
     const name = String(client?.name || "").trim();
@@ -88,6 +89,8 @@
     $("countCompleted").textContent = allProjects.filter(p => statusKey(p) === "completed").length;
     $("countRedesigned").textContent = allProjects.filter(p => statusKey(p) === "redesigned").length;
     $("dashboardProjectCount").textContent = `${allProjects.length} ${allProjects.length === 1 ? "project" : "projects"}`;
+    const projectBadge = $("projectsTabCount");
+    if (projectBadge) { projectBadge.textContent = allProjects.length; projectBadge.hidden = allProjects.length === 0; }
     grid.innerHTML = visible.length ? visible.map(card).join("") : `<div class="dashboard-empty"><span class="empty-icon"><i class="bi bi-folder2-open"></i></span><h3>No projects in this category yet</h3><p>When a project is added to this category, it will appear here.</p></div>`;
     grid.querySelectorAll("[data-project-id]").forEach(button => button.addEventListener("click", () => openProjectById(button.dataset.projectId)));
   }
@@ -110,12 +113,23 @@
     }).join('') : '<p class="conversation-empty">' + esc(emptyText) + '</p>';
     target.scrollTop = target.scrollHeight;
   }
+  async function refreshClientUnreadCount() {
+    const badge = $("conversationsTabCount");
+    if (!badge || !currentClient) return;
+    try {
+      const result = await api("/messages/unread-counts");
+      const count = Math.max(0, Number(result.unread_count) || 0);
+      badge.textContent = count > 99 ? "99+" : String(count);
+      badge.hidden = count === 0;
+    } catch (_) {}
+  }
   async function loadClientMessages() {
     const list = $('clientMessagesList');
     if (!list || !currentClient) return;
     try {
       const result = await api('/messages');
       renderConversation(list, result.messages || [], 'No messages yet. Send a message and our team will get back to you here.');
+      await refreshClientUnreadCount();
     } catch (error) { list.innerHTML = '<p class="conversation-empty" role="alert">' + esc(error.message) + '</p>'; }
   }
   async function sendClientMessage(event) {
@@ -137,6 +151,7 @@
     try {
       const result = await api('/projects/' + encodeURIComponent(projectId) + '/comments');
       renderConversation(list, result.messages || [], 'No comments yet. Add the first comment about this project.');
+      await refreshClientUnreadCount();
     } catch (error) { list.innerHTML = '<p class="conversation-empty" role="alert">' + esc(error.message) + '</p>'; }
   }
   async function sendProjectComment(event) {
@@ -275,7 +290,11 @@
       const session = await api("/session");
       if (!session.authenticated) { showLogin(); return; }
       currentClient = session.client; setClientIdentity(currentClient);
-      await loadDashboard(); await loadClientMessages(); showDashboard();
+      await loadDashboard(); showDashboard(); await refreshClientUnreadCount();
+      setInterval(() => {
+        refreshClientUnreadCount();
+        if (!$("conversationsTabPanel")?.hidden) loadClientMessages();
+      }, 20000);
       const requestedId = new URLSearchParams(location.search).get("id") || new URLSearchParams(location.search).get("ref") || new URLSearchParams(location.search).get("project");
       if (requestedId) await openProjectById(requestedId);
     } catch (_) {
