@@ -17,7 +17,7 @@ languageSlot=new cm.Compartment();
 const stateValue=cm.EditorState.create({doc:pendingEditorText,extensions:[cm.basicSetup,cm.indentUnit.of("  "),cm.keymap.of([{key:"Mod-s",run:()=>{if(!$("repoSaveFile").disabled)stageText();return true}},{key:"Mod-h",run:v=>{cm.openSearchPanel(v);return true}},cm.indentWithTab]),languageSlot.of(languageFor(pendingLanguagePath)),cm.EditorView.updateListener.of(u=>{if(u.docChanged||u.selectionSet)updateEditorStatus()}),cm.EditorView.theme({"&":{height:"100%",fontSize:"13px"},".cm-scroller":{overflow:"auto",fontFamily:"Consolas,Monaco,monospace",lineHeight:"1.65"},".cm-content":{padding:"14px 0"},".cm-gutters":{background:"#f7f7fb",borderRight:"1px solid #e8e8f0",color:"#9292a5"},".cm-activeLine":{background:"#f4f2ff"},".cm-activeLineGutter":{background:"#efedff",color:"#5546b6"}})]});
 view=new cm.EditorView({state:stateValue,parent:$("repoCodeEditor")});updateEditorStatus();
 }catch(error){say("Code editor could not load: "+(error.message||"Check your connection and refresh."));console.error("Repo CodeMirror initialization failed",error)}}
-function setEditorLanguage(path){if(view)view.dispatch({effects:languageSlot.reconfigure(languageFor(path))})}
+function setEditorLanguage(path){pendingLanguagePath=path||"";if(view&&cm&&languageSlot)view.dispatch({effects:languageSlot.reconfigure(languageFor(path))})}
 function focusEditor(){if(view)view.focus()}
 function editorAction(){if(view&&cm){focusEditor();cm.openSearchPanel(view)}}
 
