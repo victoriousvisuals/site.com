@@ -110,3 +110,13 @@
 #view-repo .repo-code-editor .cm-search button:hover{background:#efedff;border-color:#bdb4f1}
 #view-repo .repo-code-editor .cm-search label{font-size:11px;color:#55546a}
 @media(max-width:650px){#view-repo .repo-code-editor{height:390px;min-height:280px}}
+
+
+/* Reliable native repository editor */
+#view-repo #repoCodeEditor.repo-code{display:block;box-sizing:border-box;width:100%;height:470px;min-height:320px;margin:0;padding:16px;border:1px solid #dcdce8;border-radius:0 0 9px 9px;background:#fff;color:#202033;font:13px/1.65 Consolas,Monaco,"Courier New",monospace;white-space:pre;overflow:auto;resize:vertical;tab-size:2;opacity:1;caret-color:#5142ae;outline:none}
+#view-repo #repoCodeEditor.repo-code:focus{border-color:#9184df;box-shadow:inset 0 0 0 1px #9184df}
+#view-repo .repo-find-panel{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px;border:1px solid #e8e8f0;border-bottom:0;background:#fff}
+#view-repo .repo-find-panel[hidden],#view-repo .repo-find-panel input[hidden],#view-repo .repo-find-panel button[hidden]{display:none!important}
+#view-repo .repo-find-panel input{min-width:120px;flex:1 1 130px;padding:7px 9px;border:1px solid #e3e3ed;border-radius:6px;font-size:12px}
+#view-repo .repo-editor-statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 11px;border:1px solid #e3e3ed;border-top:0;border-radius:0 0 8px 8px;background:#f8f8fc;color:#77788d;font:10px Consolas,monospace}
+@media(max-width:650px){#view-repo #repoCodeEditor.repo-code{height:390px;min-height:280px}#view-repo .repo-editor-statusbar{font-size:9px}}
