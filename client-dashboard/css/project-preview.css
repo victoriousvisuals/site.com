@@ -308,3 +308,17 @@ body.download-dialog-open{overflow:hidden}
   .vv-header .navbar-expand-lg .navbar-nav .nav-link.active::before{display:none}
   .vv-header .navbar-collapse .navbar-action{text-align:center}
 }
+
+
+/* Final navbar alignment: size the link to its label so the underline follows the text, not the full row. */
+@media(min-width:992px){
+  .vv-header .navbar-expand-lg .navbar-nav>.nav-item>.nav-link{width:max-content!important;}
+}
+@media(max-width:991.98px){
+  .vv-header .navbar-expand-lg .navbar-nav>.nav-item>.nav-link{display:block;width:max-content!important;max-width:100%;margin:2px auto!important;padding:11px 15px!important;}
+  .vv-header .navbar-nav{align-items:center;}
+  .vv-header .vv-help-dropdown{width:100%;text-align:center;}
+  .vv-header .vv-help-dropdown>.dropdown-menu{position:static!important;float:none;width:min(100%,260px);margin:4px auto 10px!important;text-align:center;box-shadow:none;border-color:rgba(0,158,170,.16);}
+  .vv-header .vv-help-dropdown.is-open>.dropdown-menu{display:block;}
+  .vv-header .vv-help-dropdown .dropdown-item{text-align:center;padding:10px 14px;}
+}
