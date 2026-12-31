@@ -2,7 +2,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const stage = $("previewStage");
-  let activeProject = null, zoom = 1, activeGalleryIndex = 0;
+  let activeProject = null, zoom = 1, activeGalleryIndex = 0, showGalleryImageFn = null;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const statusClass = status => ["approved", "completed", "redesigned"].includes(String(status).toLowerCase()) ? "is-approved" : "is-review";
   function setZoom(value) {
@@ -33,7 +33,7 @@
     $("statusPill").textContent = project.statusLabel || "In progress"; $("statusPill").className = `status-pill ${statusClass(project.status)}`;
     $("deliverables").innerHTML = (project.deliverables || []).map(item => `<li>${esc(item)}</li>`).join(""); $("reviewNote").textContent = project.reviewNote || "Please share any feedback with our team before final packaging.";
     const liveBtn = $("livePreviewBtn");
-    if (project.previewType === "live" && project.livePreviewUrl) { liveBtn.href = project.livePreviewUrl; liveBtn.hidden = false; $("previewHint").innerHTML = '<i class="bi bi-window"></i> Website thumbnail · Open the working project using Live Preview'; }
+    if (project.livePreviewUrl) { liveBtn.href = project.livePreviewUrl; liveBtn.hidden = false; $("previewHint").innerHTML = '<i class="bi bi-window"></i> Website thumbnail · Open the working project using Live Preview'; }
     else { liveBtn.hidden = true; $("previewHint").innerHTML = '<i class="bi bi-zoom-in"></i> Hover over the artwork to magnify · Click or tap to inspect'; }
     const gallery = Array.isArray(project.previewImages) && project.previewImages.length ? project.previewImages : (project.previewImage ? [project.previewImage] : []);
     activeGalleryIndex = 0;
@@ -48,6 +48,7 @@
       image.addEventListener("click", () => openLightbox(image.src, image.alt)); stage.appendChild(image); setZoom(zoom);
       [...thumbs.querySelectorAll("[data-gallery-index]")].forEach(button => button.classList.toggle("is-active", Number(button.dataset.galleryIndex) === activeGalleryIndex));
     }
+    showGalleryImageFn = showGalleryImage;
     if (gallery.length) {
       thumbs.innerHTML = gallery.map((src,index) => `<button type="button" class="preview-gallery-thumb ${index===0?"is-active":""}" data-gallery-index="${index}" aria-label="Show preview image ${index+1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("");
       showGalleryImage(0);
@@ -106,7 +107,7 @@
       submit.disabled = false; submit.innerHTML = '<span>Verify &amp; Download</span><i class="bi bi-download"></i>';
     }
   }
-  $("previewThumbnails").addEventListener("click", event => { const button=event.target.closest("[data-gallery-index]"); if(button&&activeProject){showGalleryImage(Number(button.dataset.galleryIndex));} });
+  $("previewThumbnails").addEventListener("click", event => { const button=event.target.closest("[data-gallery-index]"); if(button&&activeProject&&showGalleryImageFn){showGalleryImageFn(Number(button.dataset.galleryIndex));} });
   document.addEventListener("vv:open-project", event => renderProject(event.detail));
   $("backToLookup").addEventListener("click", () => {
     const clean = new URL(location.href); clean.search = ""; history.replaceState({}, "", clean); activeProject = null; closeLightbox(); $("projectView").hidden = true; window.VV_PORTAL.showDashboard();
