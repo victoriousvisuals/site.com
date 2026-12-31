@@ -33,7 +33,7 @@
     $("statusPill").textContent = project.statusLabel || "In progress"; $("statusPill").className = `status-pill ${statusClass(project.status)}`;
     $("deliverables").innerHTML = (project.deliverables || []).map(item => `<li>${esc(item)}</li>`).join(""); $("reviewNote").textContent = project.reviewNote || "Please share any feedback with our team before final packaging.";
     const liveBtn = $("livePreviewBtn");
-    if (project.livePreviewUrl) { liveBtn.href = project.livePreviewUrl; liveBtn.hidden = false; $("previewHint").innerHTML = '<i class="bi bi-window"></i> Website thumbnail · Open the working project using Live Preview'; }
+    if (project.livePreviewUrl) { liveBtn.href = project.livePreviewUrl; liveBtn.hidden = false; $("previewHint").innerHTML = '<i class="bi bi-window"></i> Open the project link in a new tab'; }
     else { liveBtn.hidden = true; $("previewHint").innerHTML = '<i class="bi bi-zoom-in"></i> Hover over the artwork to magnify · Click or tap to inspect'; }
     const gallery = Array.isArray(project.previewImages) && project.previewImages.length ? project.previewImages : (project.previewImage ? [project.previewImage] : []);
     activeGalleryIndex = 0;
