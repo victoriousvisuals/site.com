@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const login = $("loginLanding"), dashboard = $("clientDashboard"), projectView = $("projectView");
   const grid = $("dashboardProjectGrid");
-  let currentClient = null, allProjects = [], currentFilter = "all", reviewExpiryTimer = null;
+  let currentClient = null, allProjects = [], currentFilter = "all", reviewExpiryTimer = null, unopenedProjectCount = 0;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const api = async (path, options = {}) => {
     const response = await fetch(`/api${path}`, { credentials: "same-origin", cache: "no-store", ...options,
@@ -90,14 +90,18 @@
     $("countRedesigned").textContent = allProjects.filter(p => statusKey(p) === "redesigned").length;
     $("dashboardProjectCount").textContent = `${allProjects.length} ${allProjects.length === 1 ? "project" : "projects"}`;
     const projectBadge = $("projectsTabCount");
-    if (projectBadge) { projectBadge.textContent = allProjects.length; projectBadge.hidden = allProjects.length === 0; }
+    if (projectBadge) { projectBadge.textContent = unopenedProjectCount > 99 ? "99+" : String(unopenedProjectCount); projectBadge.hidden = unopenedProjectCount === 0; }
     grid.innerHTML = visible.length ? visible.map(card).join("") : `<div class="dashboard-empty"><span class="empty-icon"><i class="bi bi-folder2-open"></i></span><h3>No projects in this category yet</h3><p>When a project is added to this category, it will appear here.</p></div>`;
     grid.querySelectorAll("[data-project-id]").forEach(button => button.addEventListener("click", () => openProjectById(button.dataset.projectId)));
+  }
+  async function refreshUnopenedProjectCount() {
+    try { const result = await api("/projects/unopened-count"); unopenedProjectCount = Math.max(0, Number(result.unopened_count) || 0); renderProjects(); } catch (_) {}
   }
   async function loadDashboard() {
     const result = await api("/projects");
     allProjects = Array.isArray(result.projects) ? result.projects : [];
     renderProjects();
+    await refreshUnopenedProjectCount();
     scheduleReviewExpiry();
   }
   function messageDate(value) {
@@ -180,6 +184,7 @@
   async function openProjectById(id) {
     try {
       const result = await api(`/projects/${encodeURIComponent(id)}`);
+      try { await api(`/projects/${encodeURIComponent(result.project.id)}/viewed`, {method:"POST", body:"{}"}); await refreshUnopenedProjectCount(); } catch (_) {}
       const url = new URL(location.href); url.search = ""; url.searchParams.set("id", result.project.id); history.pushState({}, "", url);
       window.VV_PORTAL.openProject(result.project);
     } catch (error) {
