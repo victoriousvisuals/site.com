@@ -40,7 +40,7 @@
     const thumbs = $("previewThumbnails"); thumbs.innerHTML = ""; thumbs.hidden = gallery.length < 2;
     function showGalleryImage(index) {
       activeGalleryIndex = Math.max(0, Math.min(gallery.length - 1, index));
-      stage.className = "preview-stage"; stage.innerHTML = "";
+      stage.className = "preview-stage"; stage.onpointermove = null; stage.onpointerleave = null; stage.innerHTML = "";
       const image = document.createElement("img"); image.className = project.previewType === "live" ? "live-thumb" : "preview-art";
       image.src = gallery[activeGalleryIndex]; image.alt = `${project.title || "Project"} preview ${activeGalleryIndex + 1}`; image.loading = "eager"; image.decoding = "async";
       image.addEventListener("load", () => { if (project.previewType === "static") makeMagnifier(image); });
