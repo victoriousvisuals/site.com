@@ -899,3 +899,6 @@ html {
   line-height: 1;
   text-decoration: none;
 }
+
+/* Explore sorting control */
+.vv-search-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vv-search-wrap #blogSort{max-width:155px;border:1px solid rgba(20,35,45,.16);border-radius:9px;padding:10px 12px;background:#fff;color:#24323b;font:inherit;font-size:13px;min-height:42px}.vv-sort-label{font-size:11px;color:#66737b;font-weight:600;white-space:nowrap}@media(max-width:600px){.vv-search-wrap #blogSort{flex:1;max-width:none}}
