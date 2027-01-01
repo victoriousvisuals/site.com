@@ -978,3 +978,12 @@ html {
 .vv-explore-controls .vv-search-wrap input:focus{outline:0;box-shadow:none}
 .vv-news-loading{padding:24px;color:#6b7b8d}
 .vv-news-error{padding:20px;border:1px solid #f1d0d0;border-radius:12px;background:#fff8f8;color:#8b3030}
+
+
+/* Editorial homepage layout — 2 January 2027 */
+.vv-news>nav.navbar{position:sticky;top:0;z-index:1100}
+.vv-news>nav.vv-news-category-nav{position:sticky;top:var(--vv-main-nav-height,76px);z-index:1050}
+.vv-top-stories{width:min(1400px,91.5%);margin:26px auto 8px}.vv-top-stories-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vv-top-story-card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #d8edf0;border-radius:14px;background:#fff;min-width:0}.vv-top-story-number{font-size:25px;font-weight:850;color:#08a5b1;flex:0 0 auto}.vv-top-story-card>a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;min-width:0;width:100%}.vv-top-story-card img{width:108px;height:82px;object-fit:cover;border-radius:9px;flex:0 0 auto}.vv-top-story-copy{min-width:0}.vv-top-story-copy h3{font-size:15px;line-height:1.22;margin:5px 0;font-weight:800}.vv-top-story-copy .vv-meta{font-size:10px}.vv-category-section{margin:0 0 22px}.vv-category-heading{font-size:21px;font-weight:850;margin:0 0 10px;padding-left:3px}.vv-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.vv-category-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:22px;border:1px dashed #b9dfe3;border-radius:13px;background:#f8fcfd;color:#526579}.vv-category-empty strong{color:#152b3b;font-size:16px}.vv-category-empty span{font-size:13px;line-height:1.5}.vv-category-empty .vv-primary-btn{margin-top:5px}.vv-more-grid{display:block}
+@media(max-width:900px){.vv-top-stories-grid,.vv-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vv-top-story-card img{width:88px;height:72px}}
+@media(max-width:600px){.vv-news>nav.vv-news-category-nav{top:64px}.vv-top-stories{width:94%;margin-top:20px}.vv-top-stories-grid,.vv-category-grid{grid-template-columns:1fr}.vv-top-story-card img{width:104px;height:78px}.vv-top-story-copy h3{font-size:14px}}
