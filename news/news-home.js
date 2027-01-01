@@ -1,291 +1,53 @@
 (function () {
   'use strict';
-
   const $ = id => document.getElementById(id);
   const CATEGORIES = [
-    ['Education', 'education'],
-    ['Health', 'health'],
-    ['Business', 'business'],
-    ['Travels & Tourism', 'travels-tourism'],
-    ['Science & Tech', 'science-tech'],
-    ['Podcasts', 'podcasts'],
-    ['Family & Parenting', 'family-parenting'],
-    ['Love and Relationship', 'love-relationship'],
-    ['Faith and Mentorship', 'faith-mentorship'],
-    ['Visual Arts and Design', 'visual-arts-and-design']
+    ['Education','education'],['Health','health'],['Business','business'],
+    ['Travels & Tourism','travels-tourism'],['Science & Tech','science-tech'],
+    ['Podcasts','podcasts'],['Family & Parenting','family-parenting'],
+    ['Love and Relationship','love-relationship'],['Faith and Mentorship','faith-mentorship'],
+    ['Visual Arts and Design','visual-arts-and-design']
   ];
-
-  function node(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  }
-
-  function image(path, alt) {
-    if (!path) return null;
-    const value = String(path);
-    const element = node('img');
-    const remote = value.startsWith('http://') || value.startsWith('https://') || value.startsWith('//');
-    if (remote) {
-      element.src = value;
-    } else {
-      let local = value;
-      while (local.startsWith('/')) local = local.slice(1);
-      element.src = '/' + local;
-    }
-    element.alt = alt || '';
-    element.loading = 'lazy';
-    element.decoding = 'async';
-    return element;
-  }
-
-  function articleUrl(article) {
-    return article.public_path || ('/news/posts/' + encodeURIComponent(article.slug) + '.html');
-  }
-
-  function metadata(article) {
-    const wrap = node('div', 'vv-meta');
-    const date = new Date(article.published_at || '');
-    const readableDate = Number.isNaN(date.getTime())
-      ? (article.published_at || '')
-      : date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-    wrap.append(
-      node('span', null, readableDate),
-      node('i'),
-      node('span', null, (article.read_minutes || 5) + ' min read')
-    );
-    return wrap;
-  }
-
-  function featuredCard(article) {
-    const card = node('article', 'vv-feature-card');
-    const imageLink = node('a', 'vv-feature-image');
-    imageLink.href = articleUrl(article);
-    imageLink.setAttribute('aria-label', 'Read ' + article.title);
-    const picture = image(article.hero_image_path, article.hero_image_alt || article.title);
-    if (picture) imageLink.append(picture);
-    imageLink.append(node('span', 'vv-image-label', article.category || 'Education'));
-
-    const body = node('div', 'vv-feature-content');
-    body.append(
-      metadata(article),
-      node('h2', null, article.title),
-      node('p', null, article.excerpt || article.subtitle || '')
-    );
-    const read = node('a', 'vv-primary-btn', 'Read Article →');
-    read.href = articleUrl(article);
-    body.append(read);
-    card.append(imageLink, body);
-    return card;
-  }
-
-  function interestingCard(article) {
-    const card = node('article', 'vv-side-card');
-    const link = node('a', 'vv-side-main');
-    link.href = articleUrl(article);
-    const copy = node('div', 'vv-side-copy');
-    copy.append(
-      node('span', 'vv-pill', article.category || 'Education'),
-      metadata(article),
-      node('h3', null, article.title)
-    );
-    link.append(copy);
-    const picture = image(article.hero_image_path, article.hero_image_alt || article.title);
-    if (picture) link.append(picture);
-    link.append(node('span', 'vv-side-arrow', '→'));
-    card.append(link);
-    return card;
-  }
-
-  function exploreCard(article) {
-    const card = node('article', 'vv-mini-card');
-    card.dataset.search = [
-      article.title, article.category, article.author, article.excerpt, article.subtitle
-    ].join(' ').toLowerCase();
-
-    const link = node('a');
-    link.href = articleUrl(article);
-    const picture = image(article.hero_image_path, article.hero_image_alt || article.title);
-    if (picture) link.append(picture);
-
-    const body = node('div', 'vv-mini-body');
-    body.append(
-      node('span', 'vv-pill', article.category || 'Education'),
-      node('h3', null, article.title),
-      node('p', null, article.excerpt || article.subtitle || '')
-    );
-    link.append(body);
-    card.append(link);
-    return card;
-  }
-
-  function sortArticles(items, mode) {
-    const sorted = items.slice();
-    if (mode === 'oldest') {
-      sorted.sort((a, b) => new Date(a.published_at || 0) - new Date(b.published_at || 0));
-    } else if (mode === 'author') {
-      sorted.sort((a, b) => String(a.author || '').localeCompare(String(b.author || '')));
-    } else if (mode === 'read-short') {
-      sorted.sort((a, b) => (a.read_minutes || 5) - (b.read_minutes || 5));
-    } else if (mode === 'read-long') {
-      sorted.sort((a, b) => (b.read_minutes || 5) - (a.read_minutes || 5));
-    } else {
-      sorted.sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
-    }
-    return sorted;
-  }
-
-  function selectedCategory() {
-    const slug = new URLSearchParams(window.location.search).get('category') || '';
-    return CATEGORIES.find(category => category[1] === slug) || null;
-  }
-
-  function setCategoryNavigation(category) {
-    document.querySelectorAll('[data-news-category]').forEach(link => {
-      if (category && link.dataset.newsCategory === category[0]) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
+  function node(tag, cls, text) { const el=document.createElement(tag); if(cls)el.className=cls; if(text!==undefined)el.textContent=text; return el; }
+  function image(path,alt){if(!path)return null;const el=node('img');const value=String(path);if(/^https?:\/\//i.test(value)||value.startsWith('//'))el.src=value;else el.src='/'+value.replace(/^\/+/, '');el.alt=alt||'';el.loading='lazy';el.decoding='async';return el;}
+  function url(a){return a.public_path||('/news/posts/'+encodeURIComponent(a.slug)+'.html');}
+  function meta(a){const d=new Date(a.published_at||'');const date=Number.isNaN(d.getTime())?(a.published_at||''):d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});const m=node('div','vv-meta');m.append(node('span',null,date),node('i'),node('span',null,(a.read_minutes||5)+' min read'));return m;}
+  function featureCard(a){const card=node('article','vv-feature-card');const link=node('a','vv-feature-image');link.href=url(a);link.setAttribute('aria-label','Read '+a.title);const pic=image(a.hero_image_path,a.hero_image_alt||a.title);if(pic)link.append(pic);link.append(node('span','vv-image-label',a.category||'News'));const body=node('div','vv-feature-content');body.append(meta(a),node('h2',null,a.title),node('p',null,a.excerpt||a.subtitle||''));const read=node('a','vv-primary-btn','Read Article →');read.href=url(a);body.append(read);card.append(link,body);return card;}
+  function sideCard(a){const card=node('article','vv-side-card');const link=node('a','vv-side-main');link.href=url(a);const copy=node('div','vv-side-copy');copy.append(node('span','vv-pill',a.category||'News'),meta(a),node('h3',null,a.title));link.append(copy);const pic=image(a.hero_image_path,a.hero_image_alt||a.title);if(pic)link.append(pic);card.append(link);return card;}
+  function topCard(a,i){const card=node('article','vv-top-story-card');const num=node('span','vv-top-story-number',String(i+1).padStart(2,'0'));const link=node('a');link.href=url(a);const pic=image(a.hero_image_path,a.hero_image_alt||a.title);if(pic)link.append(pic);const copy=node('div','vv-top-story-copy');copy.append(node('span','vv-pill',a.category||'News'),node('h3',null,a.title),meta(a));link.append(copy);card.append(num,link);return card;}
+  function exploreCard(a){const card=node('article','vv-mini-card');const link=node('a');link.href=url(a);const pic=image(a.hero_image_path,a.hero_image_alt||a.title);if(pic)link.append(pic);const body=node('div','vv-mini-body');body.append(node('span','vv-pill',a.category||'News'),node('h3',null,a.title),node('p',null,a.excerpt||a.subtitle||''));link.append(body);card.append(link);return card;}
+  function sortItems(items,mode){const out=items.slice();if(mode==='oldest')out.sort((a,b)=>new Date(a.published_at||0)-new Date(b.published_at||0));else if(mode==='author')out.sort((a,b)=>String(a.author||'').localeCompare(String(b.author||'')));else if(mode==='read-short')out.sort((a,b)=>(a.read_minutes||5)-(b.read_minutes||5));else if(mode==='read-long')out.sort((a,b)=>(b.read_minutes||5)-(a.read_minutes||5));else out.sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));return out;}
+  function selectedCategory(){const slug=new URLSearchParams(location.search).get('category')||'';return CATEGORIES.find(x=>x[1]===slug)||null;}
+  function setCategoryNav(category){document.querySelectorAll('[data-news-category]').forEach(a=>{if(category&&a.dataset.newsCategory===category[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+  function resolve(values,bySlug,excluded){const out=[];(Array.isArray(values)?values:[]).forEach(v=>{const slug=typeof v==='string'?v:v&&v.slug;const a=slug?bySlug.get(slug):null;if(a&&!excluded.has(a.slug)&&!out.some(x=>x.slug===a.slug))out.push(a);});return out;}
+  function empty(host,category,searching){host.replaceChildren();host.classList.add('vv-category-empty');if(searching){host.append(node('strong',null,'No matching stories'),node('span',null,'Try another search phrase or clear your search.'));return;}host.append(node('strong',null,category?'Fresh stories are coming soon.':'No published stories yet.'),node('span',null,category?'We do not have an article in this category just yet. Please check back for new stories and updates.':'New stories will appear here once they are published.'));if(category){const a=node('a','vv-primary-btn','Explore all News →');a.href='/news/';host.append(a);}}
+  async function init(){
+    const feature=document.querySelector('.vv-feature-column'),interesting=document.querySelector('.vv-interesting'),interestingList=document.querySelector('.vv-interesting .vv-side-list'),topGrid=$('topStoriesGrid'),explore=$('postGrid'),emptyHost=$('emptyState'),heading=document.querySelector('.vv-more-head h2'),search=$('newsSearch'),sort=$('newsSort');
+    try{
+      const r=await fetch('/api/news/public',{cache:'no-store',headers:{Accept:'application/json'}});const data=await r.json().catch(()=>({}));if(!r.ok||!data.success)throw Error(data.message||'News could not be loaded.');
+      const articles=(Array.isArray(data.articles)?data.articles:[]).filter(a=>a&&a.slug&&a.status!=='unpublished').sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+      const category=selectedCategory(),name=category?category[0]:'';setCategoryNav(category);
+      const bySlug=new Map(articles.map(a=>[a.slug,a])),home=data.homepage||{};
+      const featured=resolve(home.featured,bySlug,new Set()).slice(0,1);
+      if(!featured.length&&articles.length)featured.push(articles[0]);
+      const excluded=new Set(featured.map(a=>a.slug));
+      let top=resolve(home.top_stories,bySlug,excluded).slice(0,3);
+      if(top.length<3)for(const a of articles){if(top.length>=3)break;if(!excluded.has(a.slug)&&!top.some(x=>x.slug===a.slug))top.push(a);}
+      const used=new Set([...excluded,...top.map(a=>a.slug)]);
+      let more=resolve(home.interesting,bySlug,used).slice(0,6);
+      if(more.length<3)for(const a of articles){if(more.length>=3)break;if(!used.has(a.slug)&&!more.some(x=>x.slug===a.slug))more.push(a);}
+      if(feature){feature.hidden=!!category;feature.replaceChildren(node('div','vv-section-heading','Featured'),...(featured.length?featured.map(featureCard):[node('p','vv-category-empty','No Featured story has been selected yet.')]));}
+      if(interesting){interesting.hidden=!!category;if(interestingList)interestingList.replaceChildren(...more.map(sideCard));}
+      const topSection=document.querySelector('.vv-top-stories');if(topSection){topSection.hidden=!!category;if(topGrid)topGrid.replaceChildren(...top.map(topCard));}
+      if(heading)heading.textContent=category?name:'Explore the news';
+      const categoryRows=category?[category]:CATEGORIES;
+      function draw(){
+        if(!explore)return;explore.replaceChildren();const q=search?search.value.trim().toLowerCase():'';
+        categoryRows.forEach(([label])=>{const matches=articles.filter(a=>a.category===label);const filtered=sortItems(matches,sort?sort.value:'newest').filter(a=>!q||[a.title,a.category,a.author,a.excerpt,a.subtitle].join(' ').toLowerCase().includes(q)).slice(0,3);const section=node('section','vv-category-section');section.append(node('h3','vv-category-heading',label));const cards=node('div','vv-category-grid');if(filtered.length)cards.append(...filtered.map(exploreCard));else empty(cards,label,!!q);section.append(cards);explore.append(section);});
+        if(emptyHost)emptyHost.hidden=true;
       }
-    });
+      if(sort)sort.addEventListener('change',draw);if(search)search.addEventListener('input',draw);draw();
+    }catch(error){console.error('News homepage could not load:',error);if(feature)feature.replaceChildren(node('p','vv-news-error','News could not be loaded. Please refresh in a moment.'));if(interestingList)interestingList.replaceChildren();if(topGrid)topGrid.replaceChildren();if(explore)explore.replaceChildren();if(emptyHost){emptyHost.hidden=false;emptyHost.textContent='We could not load the latest News. Please refresh this page in a moment.';}}
   }
-
-  function resolveSlugs(values, bySlug, excluded) {
-    const result = [];
-    (Array.isArray(values) ? values : []).forEach(value => {
-      const slug = typeof value === 'string' ? value : (value && value.slug);
-      const article = slug ? bySlug.get(slug) : null;
-      if (article && !excluded.has(article.slug) && !result.some(item => item.slug === article.slug)) {
-        result.push(article);
-      }
-    });
-    return result;
-  }
-
-  function showEmptyState(host, category, hasSearch) {
-    if (!host) return;
-    host.replaceChildren();
-    if (hasSearch) {
-      host.textContent = 'No articles matched your search. Try another phrase.';
-      return;
-    }
-    if (category) {
-      host.append(
-        node('strong', null, 'Something interesting is on the way.'),
-        node('span', null, 'We don’t have any articles in this category just yet. Check back soon for fresh stories, insights and updates.')
-      );
-      const back = node('a', 'vv-primary-btn', 'Explore all News →');
-      back.href = '/news/';
-      host.append(back);
-      return;
-    }
-    host.textContent = 'There are no published News articles yet.';
-  }
-
-  async function init() {
-    const featureColumn = document.querySelector('.vv-feature-column');
-    const interestingSection = document.querySelector('.vv-interesting');
-    const interestingList = document.querySelector('.vv-interesting .vv-side-list');
-    const grid = $('postGrid');
-    const empty = $('emptyState');
-    const heading = document.querySelector('.vv-more-head h2');
-    const search = $('newsSearch');
-    const sort = $('newsSort');
-
-    if (featureColumn) featureColumn.replaceChildren(node('p', 'vv-news-loading', 'Loading the latest News…'));
-    if (interestingList) interestingList.replaceChildren(node('p', 'vv-news-loading', 'Loading recommendations…'));
-    if (grid) grid.replaceChildren();
-    if (empty) empty.hidden = true;
-
-    try {
-      const response = await fetch('/api/news/public', {
-        cache: 'no-store',
-        headers: { Accept: 'application/json' }
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || ('News request failed (' + response.status + ').'));
-      }
-
-      const articles = (Array.isArray(data.articles) ? data.articles : [])
-        .filter(article => article && article.slug && article.status !== 'unpublished')
-        .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
-      const category = selectedCategory();
-      const categoryName = category ? category[0] : '';
-      setCategoryNavigation(category);
-
-      const bySlug = new Map();
-      articles.forEach(article => bySlug.set(article.slug, article));
-
-      const homepage = data.homepage || {};
-      const featured = resolveSlugs(homepage.featured, bySlug, new Set()).slice(0, 2);
-      articles.forEach(article => {
-        if (featured.length < 2 && !featured.some(item => item.slug === article.slug)) {
-          featured.push(article);
-        }
-      });
-
-      if (featureColumn) {
-        if (category) {
-          featureColumn.hidden = true;
-        } else {
-          featureColumn.hidden = false;
-          const nodes = [node('div', 'vv-section-heading', 'Featured')];
-          featured.forEach(article => nodes.push(featuredCard(article)));
-          featureColumn.replaceChildren(...nodes);
-        }
-      }
-
-      if (interestingSection) interestingSection.hidden = !!category;
-      if (interestingList && !category) {
-        const excluded = new Set(featured.map(article => article.slug));
-        let selected = resolveSlugs(homepage.interesting, bySlug, excluded).slice(0, 4);
-        if (!selected.length) {
-          selected = articles.filter(article => !excluded.has(article.slug)).slice(0, 4);
-        }
-        const nodes = selected.map(interestingCard);
-        interestingList.replaceChildren(...nodes);
-      }
-
-      if (heading) heading.textContent = category ? categoryName + ' News' : 'More from the news';
-      const scoped = category ? articles.filter(article => article.category === categoryName) : articles;
-
-      function draw() {
-        const sorted = sortArticles(scoped, sort ? sort.value : 'newest');
-        const query = search ? search.value.trim().toLowerCase() : '';
-        const visible = sorted.filter(article => {
-          if (!query) return true;
-          return [article.title, article.category, article.author, article.excerpt, article.subtitle]
-            .join(' ').toLowerCase().includes(query);
-        });
-
-        if (grid) grid.replaceChildren(...visible.map(exploreCard));
-        if (empty) {
-          empty.hidden = visible.length > 0;
-          if (!visible.length) showEmptyState(empty, category, !!query);
-        }
-      }
-
-      if (sort) sort.addEventListener('change', draw);
-      if (search) search.addEventListener('input', draw);
-      draw();
-    } catch (error) {
-      console.error('News homepage could not load:', error);
-      const message = error && error.message ? error.message : 'Please refresh this page in a moment.';
-      if (featureColumn) featureColumn.replaceChildren(node('p', 'vv-news-error', 'News could not be loaded: ' + message));
-      if (interestingList) interestingList.replaceChildren();
-      if (grid) grid.replaceChildren();
-      if (empty) {
-        empty.hidden = false;
-        empty.textContent = 'We could not load the latest News. Please refresh this page in a moment.';
-      }
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
-  } else {
-    init();
-  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
