@@ -26,10 +26,13 @@
     if (!path) return null;
     const value = String(path);
     const element = node('img');
-    if (/^(https?:)?\\/\\//i.test(value)) {
+    const remote = value.startsWith('http://') || value.startsWith('https://') || value.startsWith('//');
+    if (remote) {
       element.src = value;
     } else {
-      element.src = '/' + value.replace(/^\\/+/, '');
+      let local = value;
+      while (local.startsWith('/')) local = local.slice(1);
+      element.src = '/' + local;
     }
     element.alt = alt || '';
     element.loading = 'lazy';
