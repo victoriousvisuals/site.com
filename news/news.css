@@ -925,3 +925,15 @@ html {
 .vv-explore-controls .vv-search-wrap{width:min(350px,100%);flex:1 1 250px}
 @media(max-width:900px){.vv-explore-controls{width:100%;min-width:0;justify-content:flex-start}}
 @media(max-width:560px){.vv-explore-controls{gap:9px;flex-wrap:wrap}.vv-sort-wrap{width:100%}.vv-sort-wrap select{flex:1;max-width:none}.vv-explore-controls .vv-search-wrap{width:100%;flex-basis:100%}}
+
+
+/* Explore controls: Sort first, then Search, in a styled horizontal row. */
+.vv-more-head{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+.vv-more-head>div:first-child{width:100%}
+.vv-explore-controls{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-width:0}
+.vv-sort-wrap{display:flex;align-items:center;gap:9px;flex:0 0 235px;min-width:0}
+.vv-sort-label{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+.vv-sort-wrap select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;min-height:47px;padding:0 36px 0 13px;border:1px solid var(--line);border-radius:12px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2366758d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.vv-sort-wrap select:focus,.vv-explore-controls .vv-search-wrap:focus-within{outline:none;border-color:#8fd2d7;box-shadow:0 0 0 4px rgba(0,158,170,.09)}
+.vv-explore-controls .vv-search-wrap{width:auto;min-width:0;max-width:none;height:47px;flex:1 1 auto}
+@media(max-width:560px){.vv-explore-controls{flex-wrap:nowrap;gap:9px}.vv-sort-wrap{flex:0 0 44%;gap:5px}.vv-sort-label{font-size:11px}.vv-sort-wrap select{padding-left:9px;padding-right:25px;font-size:12px}.vv-explore-controls .vv-search-wrap{flex:1 1 56%;width:auto}}
