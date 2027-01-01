@@ -937,3 +937,44 @@ html {
 .vv-sort-wrap select:focus,.vv-explore-controls .vv-search-wrap:focus-within{outline:none;border-color:#8fd2d7;box-shadow:0 0 0 4px rgba(0,158,170,.09)}
 .vv-explore-controls .vv-search-wrap{width:auto;min-width:0;max-width:none;height:47px;flex:1 1 auto}
 @media(max-width:560px){.vv-explore-controls{flex-wrap:nowrap;gap:9px}.vv-sort-wrap{flex:0 0 44%;gap:5px}.vv-sort-label{font-size:11px}.vv-sort-wrap select{padding-left:9px;padding-right:25px;font-size:12px}.vv-explore-controls .vv-search-wrap{flex:1 1 56%;width:auto}}
+
+
+/* News stability: keep the primary site navigation available while scrolling. */
+.vv-news>nav.navbar{
+  position:sticky;
+  top:0;
+  z-index:1100;
+  background:#fff;
+  isolation:isolate;
+  box-shadow:0 5px 18px rgba(18,39,74,.07);
+}
+.vv-news>nav.navbar .navbar-collapse{background:#fff}
+.vv-news>nav.vv-news-category-nav{z-index:1050}
+
+/* Explore controls: keep the search icon and input on the same line. */
+.vv-explore-controls .vv-search-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+}
+.vv-explore-controls .vv-search-wrap>span{flex:0 0 auto;line-height:1}
+.vv-explore-controls .vv-search-wrap input{
+  display:block;
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  height:100%;
+  padding:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  box-shadow:none;
+}
+.vv-explore-controls .vv-search-wrap input:focus{outline:0;box-shadow:none}
+.vv-news-loading{padding:24px;color:#6b7b8d}
+.vv-news-error{padding:20px;border:1px solid #f1d0d0;border-radius:12px;background:#fff8f8;color:#8b3030}
