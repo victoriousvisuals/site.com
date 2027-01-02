@@ -20,26 +20,6 @@
     "recommended_slugs": []
   },
   {
-    "slug": "brand-identity-colour-typography-system",
-    "public_path": "/news/posts/brand-identity-colour-typography-system.html",
-    "title": "A Practical Brand Identity System: Colour, Typography and Consistency",
-    "category": "Visual Arts and Design",
-    "author": "Victorious Visuals",
-    "excerpt": "Turn visual choices into a usable system rather than a collection of attractive pieces.",
-    "subtitle": "Turn visual choices into a usable system rather than a collection of attractive pieces.",
-    "content_html": "\n<p>A brand identity is not simply a logo plus a colour. It is a repeatable visual language that helps people recognize a business across places where the logo may not even appear.</p>\n<p>That distinction matters for small businesses. A palette that looks good on one social post can fail on a website, printed receipt or signboard. A font pairing that works in a headline can become tiring when used for paragraphs. A strong identity therefore needs rules, priorities and fallback choices.</p><h2>Begin with the brand's job</h2><p>Ask what the visual identity must help the business communicate: reliability, energy, affordability, authority, warmth, technical expertise or something else. The answer does not dictate a single colour or font, but it gives you criteria for judging options.</p><h2>Build a colour hierarchy</h2><p>Instead of selecting ten colours, define roles. A primary colour carries recognition. Supporting colours provide flexibility. Accent colours should be scarce enough to signal importance. Neutral colours handle backgrounds, text and large areas without competing with the brand.</p><p>Test the palette in real situations: a dark headline on a light background, white text on the primary colour, a button, a social graphic and a printed piece. A palette that only works on a mood board is not yet a system.</p><h2>Choose typography by function</h2><p>Start with readability. Decide what font will handle body text, what can create headlines and whether a display face is needed for special moments. Limiting the number of typefaces usually makes consistency easier, but hierarchy can still come from size, weight, spacing and case.</p><h2>Create rules people can actually follow</h2><p>A useful mini brand guide should answer practical questions: Which colour is primary? Which background should be used? Which font is used for headings? How should contact details be styled? What happens when the primary colour has insufficient contrast? What file versions of the logo are available?</p><h2>Common failure: changing the identity every time</h2><p>Small businesses often treat each poster, status update or campaign as a new design project. Variation is healthy, but changing the core visual language repeatedly weakens recognition. Keep the system stable and vary the composition around it.</p><h2>Quality-control checklist</h2><ul><li>Can another designer reproduce the identity without asking you what every colour means?</li><li>Does the palette work in both large areas and small accents?</li><li>Can the typography remain readable on a phone?</li><li>Are there practical alternatives for light and dark backgrounds?</li><li>Does the identity still feel recognizable without the logo?</li></ul><blockquote><strong>Victorious Visuals analysis:</strong> Consistency is not repetition of one design. It is consistency of the decisions behind many designs.</blockquote><h2>Practical takeaway</h2><p>Build a system that survives real use. The best brand identity is not the one with the most choices; it is the one that makes good choices easy to repeat.</p>\n",
-    "hero_image_path": "news/News-images/thumbnails/coffee_scene.webp",
-    "hero_image_alt": "A Practical Brand Identity System: Colour, Typography and Consistency",
-    "seo_title": "A Practical Brand Identity System: Colour, Typography and Consistency",
-    "seo_description": "Turn visual choices into a usable system rather than a collection of attractive pieces.",
-    "published_at": "Sep 7, 2026",
-    "read_minutes": 8,
-    "is_featured": 0,
-    "recommendations_json": "[]",
-    "status": "published",
-    "recommended_slugs": []
-  },
-  {
     "slug": "logo-design-from-strategy-to-final-files",
     "public_path": "/news/posts/logo-design-from-strategy-to-final-files.html",
     "title": "Logo Design from Strategy to Final Files",
