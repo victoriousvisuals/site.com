@@ -1347,3 +1347,30 @@ html {
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
 }
+
+
+/* Site-wide edge alignment and coordinated sticky News navigation. */
+html,body.vv-news{margin:0!important;padding:0!important;width:100%;max-width:100%;overflow-x:clip}
+body.vv-news{padding-top:0!important}
+.vv-news>nav.navbar{top:0!important;margin-top:0!important}
+.vv-news>nav.vv-news-category-nav{
+ position:sticky!important;
+ top:var(--vv-main-nav-height,72px)!important;
+ z-index:1090!important;
+ margin:0!important;
+}
+.vv-news>main{margin-top:0!important;padding-top:0!important}
+.vv-news>footer.site-footer{
+ display:block!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding-left:0!important;padding-right:0!important;
+ box-sizing:border-box!important;
+}
+.vv-news>footer.site-footer>.container{
+ width:min(1320px,92%)!important;max-width:none!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+.vv-news .vv-article-shell{margin-top:24px}
+@media(max-width:991px){
+ .vv-news>nav.vv-news-category-nav{top:var(--vv-main-nav-height,64px)!important}
+ .vv-news-category-inner{min-height:48px}
+}
