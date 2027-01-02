@@ -36,7 +36,7 @@
       const used=new Set([...excluded,...top.map(a=>a.slug)]);
       let more=resolve(home.interesting,bySlug,used).slice(0,6);
       if(more.length<3)for(const a of articles){if(more.length>=3)break;if(!used.has(a.slug)&&!more.some(x=>x.slug===a.slug))more.push(a);}
-      if(feature){feature.hidden=!!category;feature.replaceChildren(node('div','vv-section-heading','Featured'),...(featured.length?featured.map(featureCard):[node('p','vv-category-empty','No Featured story has been selected yet.')]));}
+      if(feature){feature.hidden=!!category;feature.replaceChildren(...(featured.length?featured.map(featureCard):[node('p','vv-category-empty','No Featured story has been selected yet.')]));}
       if(interesting){interesting.hidden=!!category;if(interestingList)interestingList.replaceChildren(...more.map(sideCard));}
       const topSection=document.querySelector('.vv-top-stories');if(topSection){topSection.hidden=!!category;if(topGrid)topGrid.replaceChildren(...top.map(topCard));}
       if(heading)heading.textContent=category?name:'Explore the news';
