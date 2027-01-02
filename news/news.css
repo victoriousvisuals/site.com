@@ -1326,3 +1326,24 @@ html {
  .vv-news .vv-share-actions{gap:8px}
  .vv-news .vv-share-button{width:37px;height:37px;min-height:37px}
 }
+
+
+/* Article view count: quiet metadata alongside date, reading time and author. */
+.vv-news .vv-article-heading .vv-meta .vv-article-views{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#526575;
+  font-weight:650;
+  white-space:nowrap;
+}
+.vv-news .vv-article-heading .vv-meta .vv-article-views::before{
+  content:"";
+  display:inline-block;
+  width:15px;
+  height:15px;
+  background:currentColor;
+  opacity:.78;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
